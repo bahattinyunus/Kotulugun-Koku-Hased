@@ -1,8 +1,10 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY = 'kotulugun_koku_hased_v2';
+
   /* ========================================================================
-     1. DATA — SCENARIOS (MECRA DEĞİŞTİRME SİMÜLATÖRÜ)
+     1. DATA — SCENARIOS (MECRA DEĞİŞTİRME SİMÜLATÖRÜ — 6 SENARYO)
      ======================================================================== */
   const SCENARIOS = [
     {
@@ -70,7 +72,7 @@
     {
       id: 'maddi',
       num: 'Senaryo 03',
-      shortTitle: 'Yakın çevrenden biri büyük maddi başarı elde etti',
+      shortTitle: 'Yakın çevreden biri büyük maddi başarı elde etti',
       context: 'Dünyevi Nimet & Servet • Kader ve Rıza',
       situation:
         'Yakın bir arkadaşın veya akraban kısa sürede büyük bir maddi kazanç, yeni bir ev veya yüksek bir yaşam standardına ulaştı.',
@@ -128,13 +130,120 @@
         outcome:
           'Başkasının ışığıyla aydınlanan bir zihin inşa edilir; toplulukta vasatlık değil, yüksek nitelik ve ilmi dayanışma yükselir.'
       }
+    },
+    {
+      id: 'sosyal_medya',
+      num: 'Senaryo 05',
+      shortTitle: 'Sosyal medyada akranlarının parlayan vitrini',
+      context: 'Dijital Çağ • Vitrin Asimetrisi',
+      situation:
+        'LinkedIn ve sosyal medyada aynı dönem mezun olduğun kişilerin yeni iş tekliflerini, ödüllerini ve kusursuz görünen hayat karelerini art arda görüyorsun.',
+      hased: {
+        formula: '“Herkes uçuyor, bir tek ben geride kaldım”',
+        thought:
+          '“Bunların yarısı abartı, yarısı çevre ve şans. Herkes kendini pazarlamanın derdinde; benim sakin emeğim hiç değer görmüyor.”',
+        damage:
+          'Kendi sahne arkanı başkasının en parlak vitriniyle kıyaslamak kronik yetersizlik, dikkat dağınıklığı ve üretim felcine yol açar.',
+        fallacy:
+          'Algoritmik olarak filtrelenmiş uç başarı örneklerini hayatın genel standardı sanmak (Festinger — Sosyal Karşılaştırma Tuzağı).',
+        outcome:
+          'Ekranı kapattığında geriye ne huzur ne de motivasyon kalır; başkalarının vitrini kendi gününün bereketini çalar.'
+      },
+      gipta: {
+        formula: '“Gördüğüm sadece vitrin; kendi kulvarımda bereketle ilerliyorum”',
+        thought:
+          '“Her paylaşımın arkasında görünmeyen yorgunluklar ve imtihanlar var. Allah yollarını açık etsin; ben de ekranı kapatıp kendi bugünkü somut adımıma odaklanayım.”',
+        source: 'Sosyal Karşılaştırma Kuramı & 22. Mektup',
+        principle:
+          'Dijital platformlar kıyaslamayı sürekli yukarı çeker. Kendi nimet envanterini hatırlamak ve ekranı tüketimden üretime çevirmek kalp selametini korur.',
+        action:
+          'Sende kronik kıyas tetikleyen 3 hesabı sessize al, içten bir hayır temennisi et ve 25 dakika boyunca kendi üretimine odaklan.',
+        outcome:
+          'Zihinsel berraklık geri kazanılır; başkalarının temposuyla savrulmak yerine kendi yolunda derinleşirsin.'
+      }
+    },
+    {
+      id: 'acik_kaynak',
+      num: 'Senaryo 06',
+      shortTitle: 'Projede başkasının çözümü daha çok ilgi gördü',
+      context: 'Yazılım & Açık Kaynak • Pozitif Toplam',
+      situation:
+        'Bir yazılım ekibinde veya açık kaynak projede senin önerdiğin mimari yerine başka bir geliştiricinin çözümü seçildi ve topluluktan büyük övgü aldı.',
+      hased: {
+        formula: '“Bakalım ilk hatada ne yapacaklar”',
+        thought:
+          '“Benim çözümüm çok daha temizdi ama yeterince anlatmadım. Şimdi kod incelemelerinde en küçük açığını bulup ne kadar eksik olduğunu göstereceğim.”',
+        damage:
+          'Yengeç Sepeti Sendromu devreye girer; PR geciktirme, bilgi saklama ve pasif-agresif eleştirilerle ekibin psikolojik güvenliği çöker.',
+        fallacy:
+          'Fikirlerin yarışmasını egoların savaşına dönüştürmek; başkasının çözümünün tutmasını kişisel yenilgi saymak.',
+        outcome:
+          'Negatif toplamlı oyun başlar: Rakibi yavaşlatmaya çalışırken ortak ürün zarar görür ve ekip içi saygınlık erir.'
+      },
+      gipta: {
+        formula: '“Ortak ürün güçlendiyse hepimiz kazandık”',
+        thought:
+          '“Onun çözümünün hangi noktada daha pratik olduğunu inceleyeyim. Kendi tecrübemle o çözümü kenar durumlarda desteklersem ürün çok daha sağlam olur.”',
+        source: 'Oyun Teorisi (Pozitif Toplam) & 21. Lem’a',
+        principle:
+          'Açık kaynak ve mühendislik bilgisi paylaşıldıkça büyüyen rakipsiz bir değerdir (non-rival good). Hakiki ustalık, tek başına haklı çıkmak değil ortak sistemi yükseltmektir.',
+        action:
+          'Seçilen çözümü takdir eden yapıcı bir yorum bırak ve gözüne çarpan tek bir iyileştirme önerisini destekleyici bir dille paylaş.',
+        outcome:
+          'Ekip içinde yüksek güven ve saygınlık inşa edilir; birlikte öğrenme hızı ve ürün kalitesi katlanarak artar.'
+      }
     }
   ];
 
   /* ========================================================================
-     2. DATA — 8-QUESTION HEALTH ASSESSMENT
-     reverse: true  => High agreement (5) indicates Hased risk (scored 6 - val)
-     reverse: false => High agreement (5) indicates Tefânî/Gıpta health (scored val)
+     2. DATA — 90-SECOND EMERGENCY PROTOCOL PHASES
+     ======================================================================== */
+  const TIMER_TOTAL_SECONDS = 90;
+  const TIMER_PHASES = [
+    {
+      id: 0,
+      startElapsed: 0,
+      endElapsed: 20,
+      rangeLabel: '0–20 sn',
+      shortName: 'Fark Et',
+      title: '1. Fark Et ve Adını Koy',
+      cue: 'Duyguyu bastırma, inkâr etme veya “ben sadece adalet istiyorum” diyerek maskeleme. Göğsündeki daralmayı veya içten gelen eleştiri dürtüsünü sakince yakala ve adını koy.',
+      mantra: '“Şu an kalbimde bir haset kıvılcımı belirdi. Bu bir tehlike sinyali; bu duygu ben değilim, sadece şu an gelip geçen bir imtihan.”'
+    },
+    {
+      id: 1,
+      startElapsed: 20,
+      endElapsed: 45,
+      rangeLabel: '20–45 sn',
+      shortName: 'Fânilik Muhasebesi',
+      title: '2. Fânilik ve Zahmet Muhasebesi Yap',
+      cue: 'Gördüğün şeyin yalnızca vitrin olduğunu hatırla. Her makam ve servetin görünmeyen zahmeti, sorumluluğu ve geçiciliği vardır. Ona verilen nimet senin rızkından eksiltilmedi.',
+      mantra: '“Gördüğüm sadece vitrin; dünyevî her nimet fânidir, sorumluluğu gerçektir. Rızkı dağıtanın hazinesi sınırsızdır.”'
+    },
+    {
+      id: 2,
+      startElapsed: 45,
+      endElapsed: 70,
+      rangeLabel: '45–70 sn',
+      shortName: 'Hayır Dua Et',
+      title: '3. Hayır Dua Et (Damarı Kes)',
+      cue: 'Nefsin en çok zorlandığı ama kalbi en hızlı ferahlatan adımı at. Mümkünse fısıltıyla sesli olarak o kişi için içtenlikle hayır temennisinde bulun.',
+      mantra: '“Allah daha çok versin, mübarek etsin; bana da kendi yolumda hayırlısını ve bereketlisini nasip etsin.”'
+    },
+    {
+      id: 3,
+      startElapsed: 70,
+      endElapsed: 90,
+      rangeLabel: '70–90 sn',
+      shortName: 'Gıptaya Çevir',
+      title: '4. Gıptaya ve Somut Eyleme Çevir',
+      cue: 'Duyguyu pasif bir huzursuzlukta bırakma; öğrenme enerjisine çevir. Samimi bir tebrik planla ve dikkatini başkasının vitrininden kendi bugünkü sorumluluğuna döndür.',
+      mantra: '“Bu kişinin başarısından kendi hayatım için öğrenebileceğim tek somut şey nedir? Tebrik et ve kendi kulvarına dön.”'
+    }
+  ];
+
+  /* ========================================================================
+     3. DATA — 8-QUESTION HEALTH ASSESSMENT
      ======================================================================== */
   const QUIZ_QUESTIONS = [
     {
@@ -218,12 +327,81 @@
       title: 'Topluluk Güveni & Tefânî',
       prescriptionTitle: 'Tefânî ve Hayır Dua Refleksi (21. Lem’a)',
       prescriptionText:
-        'Kıskançlık kıvılcımı hissettiğiniz an ilgili kişi için içtenlikle “Allah daha fazlasını versin, mübarek etsin” diyerek nefsin yıkıcı algoritmasını tersine çevirin.'
+        'Kıskançlık kıvılcımı hissettiğiniz an ilgili kişi için içtenlikle “Allah daha fazlasını versin, mübarek etsin” diyerek nefsin yıkıcı algoritmasını anında tersine çevirin.'
     }
   };
 
   /* ========================================================================
-     3. DATA — UNIVERSAL THOUGHT QUOTES (22 CURATED QUOTES)
+     4. DATA — 7-DAY HEART INTEGRITY & GIPTA PROGRAM
+     ======================================================================== */
+  const PROGRAM_DAYS = [
+    {
+      day: 1,
+      short: 'Tetikleyiciler',
+      title: 'Gün 1: Tetikleyicileri Haritalama (Kıyas Aynasını Tanımak)',
+      reading: 'Kendi hayatında kıyas duygusunu tetikleyen alanlar (kariyer, akademik başarı, maddi imkân, takdir edilme) üzerine 10 dakika tefekkür et.',
+      observation: 'Gün boyunca kendini biriyle kıyasladığın her anı (saat, durum ve içinden geçen ilk cümle) yakala.',
+      practice: 'Akşam notlarına bak ve en çok hangi alanda kırılgan olduğunu tek cümleyle yaz: “Ben en çok [alan] konusunda eksik hissettiğimde kıyasa düşüyorum.”',
+      prompt: 'Bugün beni en çok hangi durum veya kıyas cümlesi tetikledi?'
+    },
+    {
+      day: 2,
+      short: 'Dijital Detoks',
+      title: 'Gün 2: Dijital Detoks ve Vitrin Yanılgısı',
+      reading: 'Sosyal medyanın “başkasının en parlak anı ile kendi en sıradan anını kıyaslama” mekanizması üzerine kısa bir muhasebe yap.',
+      observation: 'Sosyal medyada gezinirken hangi hesapların sende yetersizlik veya sıkışma hissi oluşturduğunu fark et.',
+      practice: 'Sende sürekli kıyas üreten en az 5 hesabı sessize al veya takipten çık; gün içinde sosyal medya kullanımını yarıya indir.',
+      prompt: 'Hangi dijital alışkanlığı veya hesabı sınırlandırdım, nasıl hissettirdi?'
+    },
+    {
+      day: 3,
+      short: 'Dil Muhafazası',
+      title: 'Gün 3: Dilin Muhafazası (Gıybet ve “Ama” Orucu)',
+      reading: 'Hasedin kalpten dile sıçradığı anlar: küçümseme, kusur arama, alay ve “ama” ile başlayan sahte övgüler (“Çok başarılı ama...”).',
+      observation: 'Gün içinde birinin başarısı konuşulduğunda dilinin ucuna gelen ilk eleştirel veya imalı cümleyi yakala.',
+      practice: '24 saat boyunca kimsenin arkasından olumsuz konuşmama ve hiçbir başarıya “ama” eklememe orucu tut.',
+      prompt: 'Bugün dilimin ucuna gelip de tuttuğum bir eleştiri veya “ama” cümlesi oldu mu?'
+    },
+    {
+      day: 4,
+      short: 'Hayır Dua',
+      title: 'Gün 4: Hayır Dua ve Gönülden Tebrik Pratiği',
+      reading: 'Başkasına dua etmenin insanın kendi kalbindeki darlığı nasıl genişlettiği ve kardeşlik bağını nasıl onardığı üzerine düşün.',
+      observation: 'İçten içe mesafeli durduğun veya başarısını görmezden geldiğin bir kişiyi dürüstçe fark et.',
+      practice: 'Son zamanlarda güzel bir başarı elde etmiş 2 kişiye (biri özellikle zorlandığın biri olsun) içten bir tebrik mesajı gönder ve akşam onlar için hayır dua et.',
+      prompt: 'Kimi tebrik ettim ve hayır dua ederken kalbimde nasıl bir değişim hissettim?'
+    },
+    {
+      day: 5,
+      short: 'Şükür Envanteri',
+      title: 'Gün 5: Şükür ve Kendi Nimet Envanteri',
+      reading: 'Hasedin büyük ölçüde elindekini unutup başkasının elindekine kilitlenmekten doğduğunu hatırla.',
+      observation: 'Gün içinde normalleştirdiğin ve fark etmeden sahip olduğun nimetleri (sağlık, zaman, aile, öğrenme imkânı, huzur) gözlemle.',
+      practice: 'Bugün sahip olduğun ve parayla satın alınamayacak 10 somut nimeti yaz ve her biri için şükret.',
+      prompt: 'Bugün özellikle fark edip şükrettiğim en değerli 3 nimet nedir?'
+    },
+    {
+      day: 6,
+      short: 'Gıpta & Ustalık',
+      title: 'Gün 6: Gıptayı Ustalığa Dönüştürme',
+      reading: 'Haset “onda olmasın” der; gıpta “bende de olsun, nasıl yapmış öğreneyim” der.',
+      observation: 'Kendi alanında senden daha ileri gördüğün bir kişinin çalışma disiplinini, alışkanlıklarını veya yöntemini incele.',
+      practice: 'O kişiye (veya eserine) yönelip “Bunu nasıl başardın / bana ne tavsiye edersin?” diye sor; öğrendiğin 1 yöntemi bugün uygula.',
+      prompt: 'Kimden, hangi somut yöntemi öğrendim ve bugün nasıl uyguladım?'
+    },
+    {
+      day: 7,
+      short: 'Tefânî & İyilik',
+      title: 'Gün 7: Tefânî ve Gizli İyilik',
+      reading: 'Başkasının başarısına görünmeden katkıda bulunmanın (tefânî) egoyu nasıl terbiye ettiğini tefekkür et.',
+      observation: 'Çevrende desteğe, kaynağa veya bir bağlantıya ihtiyaç duyan birini fark et.',
+      practice: 'Bir arkadaşının işini kolaylaştıracak 1 somut iyilik yap (kaynak paylaş, tavsiye et, emeğini açıkça takdir et) ve hiçbir övgü bekleme.',
+      prompt: 'Bu 7 günün sonunda kalbimde ve bakış açımda en belirgin değişim ne oldu?'
+    }
+  ];
+
+  /* ========================================================================
+     5. DATA — UNIVERSAL THOUGHT QUOTES (29 CURATED QUOTES)
      ======================================================================== */
   const QUOTES = [
     {
@@ -302,9 +480,25 @@
       id: 'isl-3',
       category: 'İslam Düşüncesi',
       author: 'İbn Hazm',
-      work: 'Ahlâk ve Siyer',
+      work: 'el-Ahlâk ve’s-Siyer',
       text: 'Haset, diğer kötü huylardan daha rezildir; çünkü diğer kötülüklerin sahibine geçici de olsa bir lezzeti vardır. Hasedin ise ne dünyada ne ahirette sahibine hiçbir zevki yoktur; o sadece sürekli bir keder ve ruh azabıdır.',
       tags: ['keder', 'ruh azabı', 'ahlak']
+    },
+    {
+      id: 'isl-4',
+      category: 'İslam Düşüncesi',
+      author: 'İbn Miskeveyh',
+      work: 'Tehzîbü’l-Ahlâk',
+      text: 'Erdemli insan, başkasının iyiliğini kendi eksikliği olarak değil, insanlık cevherinin ortak zenginliği olarak görür; haset ise ruhun adalet ölçüsünü kaybetmesidir.',
+      tags: ['erdem', 'adalet', 'ahlak']
+    },
+    {
+      id: 'isl-5',
+      category: 'İslam Düşüncesi',
+      author: 'Fuzûlî',
+      work: 'Dîvân & Şikâyetnâme Geleneği',
+      text: 'Kıskançlık ve riyakârlığın hüküm sürdüğü meclislerde hakiki cevher gölgelenmek istenir; ancak hasedin gürültüsü geçer, samimi emeğin vakarı baki kalır.',
+      tags: ['liyakat', 'vakar', 'edebiyat']
     },
     {
       id: 'ant-1',
@@ -403,6 +597,14 @@
       tags: ['sosyoloji', 'ilerleme', 'vasatlık']
     },
     {
+      id: 'mod-9',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Robert Axelrod',
+      work: 'İşbirliğinin Evrimi (Oyun Teorisi)',
+      text: 'Sürekli tekrarlanan etkileşimlerde en yüksek uzun vadeli kazanç, rakibi yenmeye çalışan kıskanç sıfır toplamlı hamlelerden değil; karşılıklı güvene ve pozitif toplamlı işbirliğine dayanan stratejilerden doğar.',
+      tags: ['oyun teorisi', 'işbirliği', 'pozitif toplam']
+    },
+    {
       id: 'edb-1',
       category: 'Dünya Edebiyatı',
       author: 'William Shakespeare',
@@ -425,11 +627,20 @@
       work: 'Özdeyişler',
       text: 'Haset, kinden daha uzlaşmazdır. Kinin sebebi ortadan kalkınca kin biter; ama haset edilen kişinin üstünlüğü sürdükçe haset asla durmaz.',
       tags: ['kin', 'üstünlük', 'uzlaşmazlık']
+    },
+    {
+      id: 'edb-4',
+      category: 'Dünya Edebiyatı',
+      author: 'Fyodor Dostoyevski',
+      work: 'Yeraltından Notlar',
+      text: 'Sürekli başkalarıyla kıyaslanarak kendi köşesinde bilenmiş bir benlik, en sonunda başkasının başarısını kendi varlığına yöneltilmiş kişisel bir hakaret gibi görmeye başlar.',
+      tags: ['yeraltı', 'kıyas', 'hınç']
     }
   ];
 
   const QUOTE_CATEGORIES = [
     'Tümü',
+    'Favorilerim',
     'Risale-i Nur',
     'İslam Düşüncesi',
     'Antik Yunan & Roma',
@@ -438,48 +649,69 @@
   ];
 
   /* ========================================================================
-     4. DATA — COMMUNITY PROTOCOL CARDS
+     6. DATA — COMMUNITY PROTOCOL CARDS (ALL 7 CONSTITUTIONAL ARTICLES)
      ======================================================================== */
   const PROTOCOL_PRINCIPLES = [
     {
       id: 'p1',
-      num: 'İLKE 01',
+      num: 'MADDE 01',
       ref: '21. Lem’a & 21. Söz',
-      title: 'Tefânî (Ortak Başarı) Bilinci',
-      desc: 'Bir üyenin başarısını diğerinin kaybı olarak gören sıfır toplamlı oyun (zero-sum) yanılgısını yıkın. Ekip arkadaşının yetkinliğini kendi yetkinliğiniz ve ortak şirketin sermayesi gibi sahiplenin.'
+      title: 'Tefânî ve Ortak Başarı Bilinci',
+      motto: 'Birimizin yükselişi diğerimizin eksilişi değildir; ekipçe büyümek tekil kazanımlardan üstündür.',
+      desc: 'Sıfır toplamlı oyun (zero-sum) yanılgısını yıkın. Başarıları bireysel kahramanlık olarak değil, arka plandaki destek ağıyla birlikte anın ve ekip arkadaşının yetkinliğini ortak sermaye gibi sahiplenin.'
     },
     {
       id: 'p2',
-      num: 'İLKE 02',
+      num: 'MADDE 02',
       ref: '22. Mektup',
-      title: 'Niyet Okuma ve Riyakârlık Suçlaması Yasağı',
-      desc: 'Başkasının üretkenliğini, ibadetini veya iyiliğini “gösteriş / reklam yapıyor” diyerek itibarsızlaştırmayın. Topluluk içi iletişimde hüsnüzan (iyi niyet) esasını kural haline getirin.'
+      title: 'Niyet Okuma Yasağı ve Hüsnüzan Karinesi',
+      motto: 'Söylenmeyen niyetler yargılanmaz; belirsizlik anında en hayırlı yorum esas alınır.',
+      desc: 'Başkasının üretkenliğini “gösteriş/reklam” diye itibarsızlaştırmayın. Rahatsızlık duyduğunuzda kanıtsız niyet okumak yerine doğrudan kişiye “Şunu şöyle anladım, kastın bu muydu?” diye sorun.'
     },
     {
       id: 'p3',
-      num: 'İLKE 03',
-      ref: '9. & 29. Mektup',
-      title: 'Gıpta Kültürü ve Mecra Değiştirme',
-      desc: 'Hasedi (“Onda olmasın, bende olsun”) reddedip gıptayı (“Onda var, Allah daha çok versin; bana da nasip etsin”) topluluk normu yapın. Rekabet enerjisini hayır ve ilimde yarışmaya yöneltin.'
+      num: 'MADDE 03',
+      ref: 'Mesnevî-i Nuriye & Liyakat',
+      title: 'Şeffaf Liyakat ve Açık Takdir',
+      motto: 'Emeğin görünmediği ve kriterlerin belirsiz olduğu yerde haset büyür.',
+      desc: 'Görev dağılımı, yetki devri ve terfi kriterlerini yazılı ve şeffaf hale getirin. Özellikle görünmeyen mutfak emeklerini adıyla ve somut katkısıyla takdir edin.'
     },
     {
       id: 'p4',
-      num: 'İLKE 04',
-      ref: 'Uhuvvet Pratiği',
-      title: 'Hayır Dua Refleksi',
-      desc: 'Kalpte kıskançlık belirtisi hissedildiği an, ilgili kişi hakkında konuşmak veya kusur aramak yerine bizzat hayır temennisinde bulunarak nefsin yıkıcı algoritmasını anında tersine çevirin.'
+      num: 'MADDE 04',
+      ref: '9. & 29. Mektup',
+      title: 'Gıpta ve Öğrenme Kültürü',
+      motto: 'Bizden daha iyi olan kişi rakibimiz değil, öğretmenimizdir.',
+      desc: 'Hasedi (“Onda olmasın”) reddedip gıptayı (“Nasıl başardın, biz de nasıl uygulayabiliriz?”) topluluk normu yapın. Rekabet enerjisini hayır ve ilimde yarışmaya yöneltin.'
     },
     {
       id: 'p5',
-      num: 'İLKE 05',
-      ref: 'Mesnevî-i Nuriye',
-      title: 'Kısmet ve Liyakat Dengesi',
-      desc: '“Kısmetine razı ol ki rahat edesin” düsturuyla bireysel iç huzuru korurken, topluluk içinde şeffaf ve adil bir liyakat sistemi kurarak yapay rekabet ve kulis zeminini ortadan kaldırın.'
+      num: 'MADDE 05',
+      ref: 'Kastamonu Lahikası',
+      title: 'Kulis, Gıybet ve İtibar Suikastına Sıfır Tolerans',
+      motto: 'Yüzüne söylenemeyen eleştiri, arkadan konuşulduğunda zehre dönüşür.',
+      desc: 'Bir üyenin bulunmadığı ortamda imalı küçümseme veya gıybete izin vermeyin. Gıybet başladığında standart sınır cümlesini kurun: “Bu konuyu doğrudan kendisine iletelim.”'
+    },
+    {
+      id: 'p6',
+      num: 'MADDE 06',
+      ref: 'Pozitif Toplam & Açık Kaynak',
+      title: 'Paylaşılan Bilgi ve Yetkinlik İlkesi',
+      motto: 'Bilgiyi saklamak güç değil, topluluğa karşı güvensizliktir.',
+      desc: 'Notları, yöntemleri ve öğrenimleri ortak alanlarda dokümante edin. “Tek başına vazgeçilmez olmak” değil, “yerine başkasını yetiştirebilmek” gerçek ustalık kabul edilir.'
+    },
+    {
+      id: 'p7',
+      num: 'MADDE 07',
+      ref: 'Uhuvvet & 48 Saat Kuralı',
+      title: 'Kriz Anında Hayırhah Yüzleşme',
+      motto: 'Konuşulmayan kırgınlık birikir, biriken kırgınlık hasede ve husumete dönüşür.',
+      desc: 'Bir gerilim veya hak ihlali hissedildiğinde meseleyi üçüncü şahıslara yaymadan en geç 48 saat içinde muhatabıyla gözlem ve etki dili kullanarak sakin biçimde yüzleşin.'
     }
   ];
 
   /* ========================================================================
-     5. STATE & HELPERS
+     7. STATE & PERSISTENCE (localStorage)
      ======================================================================== */
   const state = {
     activeScenarioId: SCENARIOS[0].id,
@@ -487,10 +719,73 @@
     simView: 'both',
     activeCategory: 'Tümü',
     searchQuery: '',
+    favoriteQuotes: new Set(),
     adoptedPrinciples: new Set(),
-    lastQuizSummary: ''
+    lastQuizSummary: '',
+    lastQuizRecord: null,
+    timerCompletedCount: 0,
+    timerSoundEnabled: false,
+    activeProgramDay: 1,
+    completedProgramDays: new Set(),
+    programNotes: {},
+    teamName: ''
   };
 
+  function loadPersistedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (Array.isArray(saved.practicedScenarios)) {
+        state.practicedScenarios = new Set(saved.practicedScenarios);
+      }
+      if (Array.isArray(saved.favoriteQuotes)) {
+        state.favoriteQuotes = new Set(saved.favoriteQuotes);
+      }
+      if (Array.isArray(saved.adoptedPrinciples)) {
+        state.adoptedPrinciples = new Set(saved.adoptedPrinciples);
+      }
+      if (Array.isArray(saved.completedProgramDays)) {
+        state.completedProgramDays = new Set(saved.completedProgramDays);
+      }
+      if (saved.programNotes && typeof saved.programNotes === 'object') {
+        state.programNotes = saved.programNotes;
+      }
+      if (saved.lastQuizRecord && typeof saved.lastQuizRecord === 'object') {
+        state.lastQuizRecord = saved.lastQuizRecord;
+      }
+      if (typeof saved.timerCompletedCount === 'number') {
+        state.timerCompletedCount = saved.timerCompletedCount;
+      }
+      if (typeof saved.teamName === 'string') {
+        state.teamName = saved.teamName;
+      }
+    } catch {
+      // Ignore storage errors (e.g. private browsing restrictions)
+    }
+  }
+
+  function savePersistedState() {
+    try {
+      const payload = {
+        practicedScenarios: Array.from(state.practicedScenarios),
+        favoriteQuotes: Array.from(state.favoriteQuotes),
+        adoptedPrinciples: Array.from(state.adoptedPrinciples),
+        completedProgramDays: Array.from(state.completedProgramDays),
+        programNotes: state.programNotes,
+        lastQuizRecord: state.lastQuizRecord,
+        timerCompletedCount: state.timerCompletedCount,
+        teamName: state.teamName
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  /* ========================================================================
+     8. HELPERS
+     ======================================================================== */
   let toastTimer = null;
 
   function showToast(message) {
@@ -528,17 +823,53 @@
     }
   }
 
+  function downloadMarkdown(filename, content) {
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function playSoftChime(freq = 528) {
+    if (!state.timerSoundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.65);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.7);
+    } catch {
+      // Audio playback blocked or unavailable
+    }
+  }
+
   /* ========================================================================
-     6. HERO BANNER GRACEFUL FALLBACK & NAVIGATION
+     9. HERO, READING PROGRESS & NAVIGATION
      ======================================================================== */
   function initHeroAndNav() {
     const bannerWrap = document.getElementById('hero-banner-wrap');
     const bannerImg = document.getElementById('hero-banner-img');
+    const heroScenarioCount = document.getElementById('hero-scenario-count');
     const heroQuoteCount = document.getElementById('hero-quote-count');
+    const heroProtocolCount = document.getElementById('hero-protocol-count');
 
-    if (heroQuoteCount) {
-      heroQuoteCount.textContent = String(QUOTES.length);
-    }
+    if (heroScenarioCount) heroScenarioCount.textContent = String(SCENARIOS.length);
+    if (heroQuoteCount) heroQuoteCount.textContent = String(QUOTES.length);
+    if (heroProtocolCount) heroProtocolCount.textContent = String(PROTOCOL_PRINCIPLES.length);
 
     if (bannerImg && bannerWrap) {
       const showFallback = () => bannerWrap.classList.add('is-fallback');
@@ -546,6 +877,19 @@
       if (bannerImg.complete && bannerImg.naturalWidth === 0) {
         showFallback();
       }
+    }
+
+    // Reading Progress Bar
+    const progressEl = document.getElementById('reading-progress');
+    if (progressEl) {
+      const updateScrollProgress = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressEl.style.width = `${pct}%`;
+      };
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
     }
 
     // Mobile Nav Toggle
@@ -567,7 +911,7 @@
     }
 
     // Active section highlight on scroll
-    const sections = ['simulator', 'test', 'alintilar', 'protokol']
+    const sections = ['simulator', 'yangin-sondurucu', 'test', 'program', 'alintilar', 'protokol']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link'));
@@ -584,14 +928,45 @@
             }
           });
         },
-        { rootMargin: '-35% 0px -55% 0px' }
+        { rootMargin: '-30% 0px -60% 0px' }
       );
       sections.forEach((sec) => observer.observe(sec));
+    }
+
+    // Clear Local Storage button
+    const clearBtn = document.getElementById('btn-clear-storage');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+        state.practicedScenarios.clear();
+        state.favoriteQuotes.clear();
+        state.adoptedPrinciples.clear();
+        state.completedProgramDays.clear();
+        state.programNotes = {};
+        state.lastQuizRecord = null;
+        state.timerCompletedCount = 0;
+        state.teamName = '';
+        renderScenarioTabs();
+        renderActiveScenario();
+        renderLastQuizRecord();
+        renderProgram();
+        renderCategoryFilters();
+        renderQuotes();
+        renderProtocolCards();
+        updateTimerMeta();
+        const teamInput = document.getElementById('team-name-input');
+        if (teamInput) teamInput.value = '';
+        showToast('Tüm yerel kayıtlar temizlendi.');
+      });
     }
   }
 
   /* ========================================================================
-     7. SECTION 1 — SIMULATOR
+     10. SECTION 1 — SIMULATOR
      ======================================================================== */
   function renderScenarioTabs() {
     const container = document.getElementById('scenario-tabs');
@@ -625,14 +1000,12 @@
     document.getElementById('sim-context-text').textContent = sc.context;
     document.getElementById('situation-text').textContent = sc.situation;
 
-    // Hased card
     document.getElementById('hased-formula').textContent = sc.hased.formula;
     document.getElementById('hased-thought').textContent = sc.hased.thought;
     document.getElementById('hased-damage').textContent = sc.hased.damage;
     document.getElementById('hased-fallacy').textContent = sc.hased.fallacy;
     document.getElementById('hased-outcome').textContent = sc.hased.outcome;
 
-    // Gıpta card
     document.getElementById('gipta-formula').textContent = sc.gipta.formula;
     document.getElementById('gipta-thought').textContent = sc.gipta.thought;
     document.getElementById('gipta-source').textContent = sc.gipta.source;
@@ -674,6 +1047,7 @@
     const giptaCard = document.getElementById('card-gipta');
     shiftBtn.addEventListener('click', () => {
       state.practicedScenarios.add(state.activeScenarioId);
+      savePersistedState();
       renderScenarioTabs();
       renderActiveScenario();
 
@@ -697,9 +1071,202 @@
   }
 
   /* ========================================================================
-     8. SECTION 2 — 8-QUESTION HEALTH ASSESSMENT
+     11. SECTION 2 — 90-SECOND EMERGENCY PROTOCOL TIMER
+     ======================================================================== */
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.19
+  let timerElapsed = 0;
+  let timerRunning = false;
+  let timerInterval = null;
+  let lastPhaseIdx = 0;
+
+  function getPhaseForElapsed(elapsed) {
+    for (let i = TIMER_PHASES.length - 1; i >= 0; i -= 1) {
+      if (elapsed >= TIMER_PHASES[i].startElapsed) return i;
+    }
+    return 0;
+  }
+
+  function formatSeconds(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
+  function updateTimerMeta() {
+    const countEl = document.getElementById('timer-completed-count');
+    if (countEl) {
+      countEl.textContent = `${state.timerCompletedCount} kez tamamlandı`;
+    }
+  }
+
+  function renderTimerUI() {
+    const remaining = Math.max(0, TIMER_TOTAL_SECONDS - timerElapsed);
+    const phaseIdx = getPhaseForElapsed(Math.min(timerElapsed, TIMER_TOTAL_SECONDS - 1));
+    const phase = TIMER_PHASES[phaseIdx];
+
+    const countdownEl = document.getElementById('timer-countdown');
+    const badgeEl = document.getElementById('timer-phase-badge');
+    const ringEl = document.getElementById('timer-ring-progress');
+    const titleEl = document.getElementById('timer-phase-title');
+    const cueEl = document.getElementById('timer-phase-cue');
+    const mantraEl = document.getElementById('timer-phase-mantra');
+    const startBtn = document.getElementById('btn-timer-start');
+    const stepsContainer = document.getElementById('timer-phase-steps');
+
+    if (!countdownEl) return;
+
+    countdownEl.textContent = formatSeconds(remaining);
+    badgeEl.textContent =
+      timerElapsed >= TIMER_TOTAL_SECONDS
+        ? 'Tamamlandı • Kalp Selameti'
+        : `Adım ${phaseIdx + 1} / 4 • ${phase.rangeLabel}`;
+
+    const ratio = timerElapsed / TIMER_TOTAL_SECONDS;
+    ringEl.style.strokeDashoffset = String(RING_CIRCUMFERENCE * ratio);
+    ringEl.classList.toggle('is-calm', phaseIdx >= 2 || timerElapsed >= TIMER_TOTAL_SECONDS);
+
+    titleEl.textContent = phase.title;
+    cueEl.textContent = phase.cue;
+    mantraEl.textContent = phase.mantra;
+
+    if (timerElapsed >= TIMER_TOTAL_SECONDS) {
+      startBtn.innerHTML = '<span>Yeniden Başlat</span>';
+    } else if (timerRunning) {
+      startBtn.innerHTML = '<span>Duraklat</span>';
+    } else if (timerElapsed > 0) {
+      startBtn.innerHTML = '<span>Devam Et</span>';
+    } else {
+      startBtn.innerHTML = '<span>Protokolü Başlat</span>';
+    }
+
+    stepsContainer.innerHTML = '';
+    TIMER_PHASES.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      const isDone = timerElapsed >= p.endElapsed;
+      const isActive = idx === phaseIdx && timerElapsed < TIMER_TOTAL_SECONDS;
+      btn.className = `timer-step-pill${isActive ? ' is-active' : ''}${isDone ? ' is-done' : ''}`;
+      btn.setAttribute('aria-selected', String(isActive));
+      btn.innerHTML = `
+        <span class="timer-step-time">${isDone ? '✓ ' : ''}${p.rangeLabel}</span>
+        <span class="timer-step-name">${p.shortName}</span>
+      `;
+      btn.addEventListener('click', () => {
+        timerElapsed = p.startElapsed;
+        lastPhaseIdx = idx;
+        renderTimerUI();
+      });
+      stepsContainer.appendChild(btn);
+    });
+  }
+
+  function stopTimerInterval() {
+    timerRunning = false;
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function initEmergencyTimer() {
+    renderTimerUI();
+    updateTimerMeta();
+
+    const startBtn = document.getElementById('btn-timer-start');
+    const nextBtn = document.getElementById('btn-timer-next');
+    const resetBtn = document.getElementById('btn-timer-reset');
+    const soundBtn = document.getElementById('btn-timer-sound');
+
+    startBtn.addEventListener('click', () => {
+      if (timerElapsed >= TIMER_TOTAL_SECONDS) {
+        timerElapsed = 0;
+        lastPhaseIdx = 0;
+      }
+
+      if (timerRunning) {
+        stopTimerInterval();
+        renderTimerUI();
+        return;
+      }
+
+      timerRunning = true;
+      playSoftChime(440);
+      renderTimerUI();
+
+      timerInterval = setInterval(() => {
+        timerElapsed += 1;
+        const currentPhaseIdx = getPhaseForElapsed(Math.min(timerElapsed, TIMER_TOTAL_SECONDS - 1));
+        if (currentPhaseIdx !== lastPhaseIdx && timerElapsed < TIMER_TOTAL_SECONDS) {
+          lastPhaseIdx = currentPhaseIdx;
+          playSoftChime(528);
+        }
+
+        if (timerElapsed >= TIMER_TOTAL_SECONDS) {
+          stopTimerInterval();
+          state.timerCompletedCount += 1;
+          savePersistedState();
+          updateTimerMeta();
+          playSoftChime(660);
+          showToast('90 saniyelik yangın söndürücü tamamlandı. Kalbine selamet!');
+        }
+        renderTimerUI();
+      }, 1000);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const currentPhaseIdx = getPhaseForElapsed(Math.min(timerElapsed, TIMER_TOTAL_SECONDS - 1));
+      if (currentPhaseIdx < TIMER_PHASES.length - 1) {
+        const nextPhase = TIMER_PHASES[currentPhaseIdx + 1];
+        timerElapsed = nextPhase.startElapsed;
+        lastPhaseIdx = currentPhaseIdx + 1;
+        playSoftChime(528);
+        renderTimerUI();
+      } else {
+        stopTimerInterval();
+        timerElapsed = TIMER_TOTAL_SECONDS;
+        state.timerCompletedCount += 1;
+        savePersistedState();
+        updateTimerMeta();
+        playSoftChime(660);
+        renderTimerUI();
+        showToast('90 saniyelik protokol tamamlandı.');
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      stopTimerInterval();
+      timerElapsed = 0;
+      lastPhaseIdx = 0;
+      renderTimerUI();
+    });
+
+    soundBtn.addEventListener('click', () => {
+      state.timerSoundEnabled = !state.timerSoundEnabled;
+      soundBtn.setAttribute('aria-pressed', String(state.timerSoundEnabled));
+      soundBtn.innerHTML = state.timerSoundEnabled
+        ? '<span aria-hidden="true">🔔</span><span>Geçiş Sesi: Açık</span>'
+        : '<span aria-hidden="true">🔇</span><span>Geçiş Sesi: Kapalı</span>';
+      if (state.timerSoundEnabled) playSoftChime(528);
+    });
+  }
+
+  /* ========================================================================
+     12. SECTION 3 — 8-QUESTION HEALTH ASSESSMENT
      ======================================================================== */
   const LIKERT_CAPS = ['Hiç', 'Nadiren', 'Kararsız', 'Çoğunlukla', 'Tamamen'];
+
+  function renderLastQuizRecord() {
+    const el = document.getElementById('quiz-last-record');
+    if (!el) return;
+    if (!state.lastQuizRecord) {
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
+    el.textContent = `Son kaydınız (${state.lastQuizRecord.date}): ${state.lastQuizRecord.score} / 100 Selamet Puanı — ${state.lastQuizRecord.title}`;
+  }
 
   function renderQuizQuestions() {
     const container = document.getElementById('quiz-questions');
@@ -790,7 +1357,6 @@
 
     validationMsg.textContent = '';
 
-    // Compute normalized scores (0 to 100, where 100 = highest Tefânî / Selamet)
     const dimTotals = { kiyaslama: [], sifir_toplam: [], takdir: [], tefani: [] };
     let totalPoints = 0;
     const minPoints = QUIZ_QUESTIONS.length * 1;
@@ -805,14 +1371,12 @@
 
     const overallPct = Math.round(((totalPoints - minPoints) / (maxPoints - minPoints)) * 100);
 
-    // Dimension percentages
     const dimScores = Object.entries(dimTotals).map(([key, vals]) => {
       const sum = vals.reduce((a, b) => a + b, 0);
       const pct = Math.round(((sum - vals.length) / (vals.length * 4)) * 100);
       return { key, pct, ...DIMENSION_META[key] };
     });
 
-    // Categorize state
     let category;
     if (overallPct >= 75) {
       category = {
@@ -836,11 +1400,19 @@
         badge: 'Yüksek Risk • Acil Panzehir',
         title: 'Hased Riski ve Sıfır Toplamlı Gerilim',
         summary:
-          'Kıyaslama, niyet okuma veya başkasının başarısından rahatsızlık duyma eğilimi iç huzurunuzu ve ilişkisel güveninizi zorluyor. 22. Mektup’taki fânilik muhasebesi ve hayır dua refleksini hemen günlük pratiğe almak büyük bir ferahlama sağlayacaktır.'
+          'Kıyaslama, niyet okuma veya başkasının başarısından rahatsızlık duyma eğilimi iç huzurunuzu ve ilişkisel güveninizi zorluyor. 22. Mektup’taki fânilik muhasebesi ve 90 saniyelik hayır dua refleksini hemen günlük pratiğe almak büyük bir ferahlama sağlayacaktır.'
       };
     }
 
-    // Render result UI
+    // Save record
+    state.lastQuizRecord = {
+      score: overallPct,
+      title: category.title,
+      date: new Date().toLocaleDateString('tr-TR')
+    };
+    savePersistedState();
+    renderLastQuizRecord();
+
     const resultPanel = document.getElementById('quiz-result');
     resultPanel.hidden = false;
 
@@ -860,7 +1432,6 @@
     gaugeFill.style.width = `${overallPct}%`;
     gaugeMarker.style.left = `${overallPct}%`;
 
-    // Render 4 dimensions
     const dimsGrid = document.getElementById('dimensions-grid');
     dimsGrid.innerHTML = dimScores
       .map((d) => {
@@ -879,7 +1450,6 @@
       })
       .join('');
 
-    // Pick personalized prescriptions (lowest 2-3 dimensions, or top reinforcement if all high)
     const sortedDims = [...dimScores].sort((a, b) => a.pct - b.pct);
     const targetPrescriptions =
       overallPct >= 85
@@ -899,7 +1469,6 @@
       )
       .join('');
 
-    // Prepare copyable summary
     state.lastQuizSummary = [
       'Kötülüğün Kökü: Hased — Öz-Değerlendirme Raporu',
       `Selamet Puanı: ${overallPct}/100 (${category.title})`,
@@ -924,6 +1493,7 @@
 
   function initQuiz() {
     renderQuizQuestions();
+    renderLastQuizRecord();
     const form = document.getElementById('health-quiz-form');
     form.addEventListener('change', updateQuizProgress);
     form.addEventListener('submit', evaluateQuiz);
@@ -946,8 +1516,156 @@
   }
 
   /* ========================================================================
-     9. SECTION 3 — QUOTE EXPLORER
+     13. SECTION 4 — 7-DAY HEART INTEGRITY PROGRAM
      ======================================================================== */
+  function buildJournalMarkdown() {
+    const completed = state.completedProgramDays.size;
+    const lines = [
+      '# 7 Günlük Kalp Selameti ve Gıpta Günlüğü',
+      '',
+      `- **Tarih:** ${new Date().toLocaleDateString('tr-TR')}`,
+      `- **Tamamlanan Gün:** ${completed} / ${PROGRAM_DAYS.length}`,
+      '',
+      '---',
+      ''
+    ];
+
+    PROGRAM_DAYS.forEach((d) => {
+      const isDone = state.completedProgramDays.has(d.day);
+      const note = (state.programNotes[d.day] || '').trim();
+      lines.push(`## ${isDone ? '[x]' : '[ ]'} ${d.title}`);
+      lines.push(`- **Pratik Ödev:** ${d.practice}`);
+      lines.push(`- **Muhasebe Notum:** ${note || '_Henüz not girilmedi._'}`);
+      lines.push('');
+    });
+
+    return lines.join('\n');
+  }
+
+  function renderProgram() {
+    const nav = document.getElementById('program-days-nav');
+    const card = document.getElementById('program-day-card');
+    if (!nav || !card) return;
+
+    const completedCount = state.completedProgramDays.size;
+    const pct = Math.round((completedCount / PROGRAM_DAYS.length) * 100);
+    document.getElementById('program-progress-text').textContent = `${completedCount} / ${PROGRAM_DAYS.length} gün tamamlandı`;
+    document.getElementById('program-progress-pct').textContent = `${pct}%`;
+    document.getElementById('program-progress-fill').style.width = `${pct}%`;
+
+    nav.innerHTML = '';
+    PROGRAM_DAYS.forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      const isActive = d.day === state.activeProgramDay;
+      const isDone = state.completedProgramDays.has(d.day);
+      btn.className = `day-pill${isActive ? ' is-active' : ''}${isDone ? ' is-completed' : ''}`;
+      btn.setAttribute('aria-selected', String(isActive));
+      btn.innerHTML = `
+        <span class="day-pill-num">${isDone ? '✓ ' : ''}GÜN 0${d.day}</span>
+        <span class="day-pill-short">${d.short}</span>
+      `;
+      btn.addEventListener('click', () => {
+        state.activeProgramDay = d.day;
+        renderProgram();
+      });
+      nav.appendChild(btn);
+    });
+
+    const current = PROGRAM_DAYS.find((d) => d.day === state.activeProgramDay) || PROGRAM_DAYS[0];
+    const isCompleted = state.completedProgramDays.has(current.day);
+    const savedNote = state.programNotes[current.day] || '';
+
+    card.innerHTML = `
+      <div class="program-day-head">
+        <div>
+          <span class="quiz-num">GÜN 0${current.day} / 07</span>
+          <h3 class="program-day-title">${current.title}</h3>
+        </div>
+        <button type="button" class="btn ${isCompleted ? 'btn-emerald-outline' : 'btn-secondary'} btn-sm" id="btn-toggle-day-done" aria-pressed="${isCompleted}">
+          ${isCompleted ? '✓ Gün Tamamlandı' : '+ Günü Tamamla'}
+        </button>
+      </div>
+      <div class="program-tasks-grid">
+        <div class="program-task-box">
+          <span class="program-task-label">1. Okuma &amp; Tefekkür</span>
+          <p>${current.reading}</p>
+        </div>
+        <div class="program-task-box">
+          <span class="program-task-label">2. Gün İçi Gözlem</span>
+          <p>${current.observation}</p>
+        </div>
+        <div class="program-task-box">
+          <span class="program-task-label">3. Pratik Ödev</span>
+          <p>${current.practice}</p>
+        </div>
+      </div>
+      <div class="program-note-wrap">
+        <label for="program-note-field">${current.prompt}</label>
+        <textarea id="program-note-field" class="program-note-input" placeholder="Kısa muhasebe notunu buraya yazabilirsin (yalnızca kendi tarayıcında saklanır)..."></textarea>
+      </div>
+    `;
+
+    const noteField = document.getElementById('program-note-field');
+    noteField.value = savedNote;
+    noteField.addEventListener('input', (e) => {
+      state.programNotes[current.day] = e.target.value;
+      savePersistedState();
+    });
+
+    document.getElementById('btn-toggle-day-done').addEventListener('click', () => {
+      if (state.completedProgramDays.has(current.day)) {
+        state.completedProgramDays.delete(current.day);
+      } else {
+        state.completedProgramDays.add(current.day);
+        showToast(`Gün ${current.day} tamamlandı olarak işaretlendi.`);
+      }
+      savePersistedState();
+      renderProgram();
+    });
+  }
+
+  function initProgram() {
+    renderProgram();
+
+    document.getElementById('btn-copy-journal').addEventListener('click', () => {
+      copyToClipboard(buildJournalMarkdown(), '7 günlük muhasebe günlüğü panoya kopyalandı.');
+    });
+
+    document.getElementById('btn-export-journal').addEventListener('click', () => {
+      downloadMarkdown('7-gunluk-kalp-selameti-gunlugu.md', buildJournalMarkdown());
+      showToast('Markdown günlüğü indirildi.');
+    });
+  }
+
+  /* ========================================================================
+     14. SECTION 5 — QUOTE EXPLORER & SPOTLIGHT
+     ======================================================================== */
+  let lastSpotlightId = null;
+
+  function renderSpotlightQuote(random = false) {
+    const qEl = document.getElementById('spotlight-quote');
+    const aEl = document.getElementById('spotlight-author');
+    const wEl = document.getElementById('spotlight-work');
+    if (!qEl) return;
+
+    let pool = QUOTES;
+    let chosen;
+    if (!random) {
+      const daySeed = Math.floor(Date.now() / 86400000);
+      chosen = pool[daySeed % pool.length];
+    } else {
+      pool = QUOTES.filter((q) => q.id !== lastSpotlightId);
+      chosen = pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    lastSpotlightId = chosen.id;
+    qEl.textContent = `“${chosen.text}”`;
+    aEl.textContent = chosen.author;
+    wEl.textContent = chosen.work;
+  }
+
   function renderCategoryFilters() {
     const container = document.getElementById('category-filters');
     if (!container) return;
@@ -959,7 +1677,8 @@
       const active = cat === state.activeCategory;
       btn.className = `filter-pill${active ? ' is-active' : ''}`;
       btn.setAttribute('aria-pressed', String(active));
-      btn.textContent = cat;
+      btn.textContent =
+        cat === 'Favorilerim' ? `★ Favorilerim (${state.favoriteQuotes.size})` : cat;
       btn.addEventListener('click', () => {
         state.activeCategory = cat;
         renderCategoryFilters();
@@ -973,12 +1692,17 @@
     const grid = document.getElementById('quotes-grid');
     const emptyState = document.getElementById('quotes-empty');
     const countText = document.getElementById('quote-count-text');
+    const searchInput = document.getElementById('quote-search');
+    const clearBtn = document.getElementById('search-clear');
 
     const query = normalizeTr(state.searchQuery);
 
     const filtered = QUOTES.filter((q) => {
-      const matchesCat = state.activeCategory === 'Tümü' || q.category === state.activeCategory;
-      if (!matchesCat) return false;
+      if (state.activeCategory === 'Favorilerim') {
+        if (!state.favoriteQuotes.has(q.id)) return false;
+      } else if (state.activeCategory !== 'Tümü' && q.category !== state.activeCategory) {
+        return false;
+      }
       if (!query) return true;
 
       const haystack = normalizeTr(
@@ -1003,12 +1727,20 @@
       card.className = 'quote-card';
 
       const isRisale = q.category === 'Risale-i Nur';
-      const tagsHtml = q.tags.map((t) => `<span class="quote-tag">#${t}</span>`).join('');
+      const isFav = state.favoriteQuotes.has(q.id);
+      const tagsHtml = q.tags
+        .map((t) => `<button type="button" class="quote-tag" data-tag="${t}">#${t}</button>`)
+        .join('');
 
       card.innerHTML = `
         <div class="quote-card-top">
           <span class="quote-cat${isRisale ? ' cat-risale' : ''}">${q.category}</span>
-          <button type="button" class="quote-copy-btn" aria-label="${q.author} alıntısını kopyala">Kopyala</button>
+          <div class="quote-actions-group">
+            <button type="button" class="quote-fav-btn${isFav ? ' is-fav' : ''}" aria-pressed="${isFav}" aria-label="${q.author} alıntısını favorilere ekle">
+              ${isFav ? '★' : '☆'}
+            </button>
+            <button type="button" class="quote-copy-btn" aria-label="${q.author} alıntısını kopyala">Kopyala</button>
+          </div>
         </div>
         <blockquote class="quote-card-body">“${q.text}”</blockquote>
         <footer class="quote-card-foot">
@@ -1018,9 +1750,31 @@
         </footer>
       `;
 
-      const copyBtn = card.querySelector('.quote-copy-btn');
-      copyBtn.addEventListener('click', () => {
+      card.querySelector('.quote-copy-btn').addEventListener('click', () => {
         copyToClipboard(`“${q.text}” — ${q.author} (${q.work})`, 'Alıntı panoya kopyalandı.');
+      });
+
+      card.querySelector('.quote-fav-btn').addEventListener('click', () => {
+        if (state.favoriteQuotes.has(q.id)) {
+          state.favoriteQuotes.delete(q.id);
+        } else {
+          state.favoriteQuotes.add(q.id);
+          showToast('Alıntı favorilere eklendi.');
+        }
+        savePersistedState();
+        renderCategoryFilters();
+        renderQuotes();
+      });
+
+      card.querySelectorAll('.quote-tag').forEach((tagBtn) => {
+        tagBtn.addEventListener('click', () => {
+          state.searchQuery = tagBtn.dataset.tag;
+          state.activeCategory = 'Tümü';
+          searchInput.value = state.searchQuery;
+          clearBtn.hidden = false;
+          renderCategoryFilters();
+          renderQuotes();
+        });
       });
 
       grid.appendChild(card);
@@ -1028,12 +1782,16 @@
   }
 
   function initQuoteExplorer() {
+    renderSpotlightQuote(false);
     renderCategoryFilters();
     renderQuotes();
 
     const searchInput = document.getElementById('quote-search');
     const clearBtn = document.getElementById('search-clear');
     const resetBtn = document.getElementById('btn-reset-filters');
+    const randomBtn = document.getElementById('btn-random-quote');
+
+    randomBtn.addEventListener('click', () => renderSpotlightQuote(true));
 
     searchInput.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
@@ -1060,11 +1818,50 @@
   }
 
   /* ========================================================================
-     10. SECTION 4 — COMMUNITY PROTOCOL CARDS
+     15. SECTION 6 — COMMUNITY PROTOCOL CARDS & CHARTER GENERATOR
      ======================================================================== */
+  function buildTeamCharterMarkdown() {
+    const name = (state.teamName || '').trim() || 'Topluluğumuz / Ekibimiz';
+    const selected = PROTOCOL_PRINCIPLES.filter((p) => state.adoptedPrinciples.has(p.id));
+    const list = selected.length ? selected : PROTOCOL_PRINCIPLES;
+
+    const lines = [
+      `# ${name} — Hüsnüzan ve Tefânî Topluluk Protokolü`,
+      '',
+      `> **Tarih:** ${new Date().toLocaleDateString('tr-TR')}`,
+      '> **Kaynak:** Kötülüğün Kökü: Hased — Açık Kaynak Topluluk Protokolü',
+      '',
+      `Biz **${name}** üyeleri olarak, aramızda güveni, şeffaf liyakati, gıptayı ve ortak başarı bilincini korumak için aşağıdaki ${list.length} anayasal maddeyi benimsiyoruz:`,
+      ''
+    ];
+
+    list.forEach((p, idx) => {
+      lines.push(`## ${idx + 1}. ${p.title}`);
+      lines.push(`> *“${p.motto}”*`);
+      lines.push('');
+      lines.push(p.desc);
+      lines.push('');
+    });
+
+    lines.push('---');
+    lines.push('**Ortak Taahhüt:** *"Kardeşimin başarısı benim eksikliğim değil, ortak ekosistemimizin ışığıdır."*');
+
+    return lines.join('\n');
+  }
+
   function renderProtocolCards() {
     const grid = document.getElementById('protocol-grid');
+    const countPill = document.getElementById('protocol-adopted-count');
+    const adoptAllBtn = document.getElementById('btn-adopt-all');
     if (!grid) return;
+
+    if (countPill) {
+      countPill.textContent = `${state.adoptedPrinciples.size} / ${PROTOCOL_PRINCIPLES.length} madde seçildi`;
+    }
+    if (adoptAllBtn) {
+      const allSelected = state.adoptedPrinciples.size === PROTOCOL_PRINCIPLES.length;
+      adoptAllBtn.textContent = allSelected ? 'Seçimleri Temizle' : 'Tüm 7 Maddeyi Seç';
+    }
 
     grid.innerHTML = '';
     PROTOCOL_PRINCIPLES.forEach((p) => {
@@ -1090,8 +1887,9 @@
           state.adoptedPrinciples.delete(p.id);
         } else {
           state.adoptedPrinciples.add(p.id);
-          showToast(`“${p.title}” ilkesi benimsendi.`);
+          showToast(`“${p.title}” protokolde benimsendi.`);
         }
+        savePersistedState();
         renderProtocolCards();
       });
 
@@ -1099,14 +1897,50 @@
     });
   }
 
+  function initProtocolSection() {
+    renderProtocolCards();
+
+    const teamInput = document.getElementById('team-name-input');
+    if (teamInput) {
+      teamInput.value = state.teamName;
+      teamInput.addEventListener('input', (e) => {
+        state.teamName = e.target.value;
+        savePersistedState();
+      });
+    }
+
+    document.getElementById('btn-adopt-all').addEventListener('click', () => {
+      if (state.adoptedPrinciples.size === PROTOCOL_PRINCIPLES.length) {
+        state.adoptedPrinciples.clear();
+      } else {
+        PROTOCOL_PRINCIPLES.forEach((p) => state.adoptedPrinciples.add(p.id));
+        showToast('Tüm 7 anayasal madde benimsendi.');
+      }
+      savePersistedState();
+      renderProtocolCards();
+    });
+
+    document.getElementById('btn-copy-charter').addEventListener('click', () => {
+      copyToClipboard(buildTeamCharterMarkdown(), 'Ekip taahhütnamesi Markdown olarak kopyalandı.');
+    });
+
+    document.getElementById('btn-download-charter').addEventListener('click', () => {
+      downloadMarkdown('HUSNUZAN-TEFANI-PROTOKOLU.md', buildTeamCharterMarkdown());
+      showToast('Ekip taahhütnamesi (.md) indirildi.');
+    });
+  }
+
   /* ========================================================================
-     11. BOOTSTRAP
+     16. BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
+    loadPersistedState();
     initHeroAndNav();
     initSimulator();
+    initEmergencyTimer();
     initQuiz();
+    initProgram();
     initQuoteExplorer();
-    renderProtocolCards();
+    initProtocolSection();
   });
 })();

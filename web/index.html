@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kötülüğün Kökü: Hased — Risale-i Nur ve evrensel düşünce tarihi ışığında hasedin anatomisi, mecra değiştirme simülatörü, topluluk sağlık testi ve çözüm protokolü.">
+  <meta name="description" content="Kötülüğün Kökü: Hased — Risale-i Nur ve evrensel düşünce tarihi ışığında hasedin anatomisi, mecra değiştirme simülatörü, 90 saniyelik acil müdahale zamanlayıcısı, 7 günlük kalp selameti programı ve topluluk protokolü.">
+  <meta property="og:title" content="Kötülüğün Kökü: Hased — İnteraktif Analiz ve Topluluk Protokolü">
+  <meta property="og:description" content="Hasedin anatomisi, 6 gerçek hayat senaryolu mecra değiştirme simülatörü, 90 saniyelik yangın söndürücü, 8 soruluk sağlık testi, 7 günlük kalp selameti programı ve 7 maddelik topluluk anayasası.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M32 10 L52 32 L32 54 L12 32 Z' fill='none' stroke='%23f6b93b' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%2310b981'/%3E%3C/svg%3E">
   <title>Kötülüğün Kökü: Hased — İnteraktif Analiz ve Topluluk Protokolü</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +17,9 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <!-- Top Reading Progress Bar -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
   <!-- Ambient Background Layers -->
   <div class="ambient-bg" aria-hidden="true">
@@ -42,9 +50,11 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="Ana menü">
         <a href="#simulator" class="nav-link">Simülatör</a>
+        <a href="#yangin-sondurucu" class="nav-link">90 Sn Protokol</a>
         <a href="#test" class="nav-link">Sağlık Testi</a>
-        <a href="#alintilar" class="nav-link">Alıntı Gezgini</a>
-        <a href="#protokol" class="nav-link">Topluluk Protokolü</a>
+        <a href="#program" class="nav-link">7 Günlük Program</a>
+        <a href="#alintilar" class="nav-link">Alıntılar</a>
+        <a href="#protokol" class="nav-link">Protokol</a>
       </nav>
     </div>
   </header>
@@ -94,30 +104,33 @@
               <span>Mecra Değiştirme Simülatörü</span>
               <span aria-hidden="true">→</span>
             </a>
+            <a href="#yangin-sondurucu" class="btn btn-emerald-outline">
+              <span>90 Sn Yangın Söndürücü</span>
+            </a>
             <a href="#test" class="btn btn-secondary">
               <span>8 Soruluk Sağlık Testi</span>
             </a>
-            <a href="#alintilar" class="btn btn-ghost">
-              <span>Alıntı Gezgini</span>
+            <a href="#program" class="btn btn-ghost">
+              <span>7 Günlük Program</span>
             </a>
           </div>
         </div>
 
         <div class="hero-metrics" aria-label="Uygulama modülleri özeti">
           <div class="metric-item">
-            <span class="metric-value">4</span>
+            <span class="metric-value" id="hero-scenario-count">6</span>
             <span class="metric-label">Gerçek Hayat Senaryosu</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">8</span>
-            <span class="metric-label">Soruluk Sağlık Analizi</span>
+            <span class="metric-value">90 sn</span>
+            <span class="metric-label">Anlık Müdahale Protokolü</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value" id="hero-quote-count">22</span>
+            <span class="metric-value" id="hero-quote-count">29</span>
             <span class="metric-label">Evrensel Düşünür Alıntısı</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">5</span>
+            <span class="metric-value" id="hero-protocol-count">7</span>
             <span class="metric-label">Anayasal Topluluk İlkesi</span>
           </div>
         </div>
@@ -131,7 +144,7 @@
           <p class="section-kicker">Bölüm 01 • Duyguyu Söküp Atmak Değil, Yönünü Çevirmek</p>
           <h2 id="simulator-heading" class="section-title">Hased vs. Gıpta — Mecra Değiştirme Simülatörü</h2>
           <p class="section-desc">
-            İnsan fıtratındaki kıyaslama ve rekabet damarı kökten yok edilemez; ancak mecrası değiştirilebilir. Aşağıdaki gerçek hayat senaryolarından birini seçerek aynı olay karşısında yıkıcı <strong>Hased Algoritması</strong> ile yapıcı <strong>Gıpta &amp; Tefânî Panzehiri</strong> arasındaki farkı inceleyin.
+            İnsan fıtratındaki kıyaslama ve rekabet damarı kökten yok edilemez; ancak mecrası değiştirilebilir. Aşağıdaki <strong>6 gerçek hayat senaryosundan</strong> birini seçerek aynı olay karşısında yıkıcı <strong>Hased Algoritması</strong> ile yapıcı <strong>Gıpta &amp; Tefânî Panzehiri</strong> arasındaki farkı inceleyin.
           </p>
         </div>
 
@@ -232,16 +245,76 @@
             <span aria-hidden="true">✦</span>
             <span>Bu Senaryoda Mecrayı Değiştir &amp; Not Et</span>
           </button>
-          <span class="sim-practiced-status" id="sim-practiced-status" aria-live="polite">0 / 4 senaryo incelendi</span>
+          <span class="sim-practiced-status" id="sim-practiced-status" aria-live="polite">0 / 6 senaryo incelendi</span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: INTERACTIVE SELF-ASSESSMENT & COMMUNITY HEALTH TEST -->
-    <section class="section section-alt" id="test" aria-labelledby="test-heading">
+    <!-- SECTION 2: 90-SECOND EMERGENCY PROTOCOL TIMER -->
+    <section class="section section-alt" id="yangin-sondurucu" aria-labelledby="timer-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">Bölüm 02 • Bireysel Muhasebe ve Ekip İklimi</p>
+          <p class="section-kicker">Bölüm 02 • Kıvılcım Yangına Dönüşmeden Müdahale Et</p>
+          <h2 id="timer-heading" class="section-title">90 Saniyelik Yangın Söndürücü</h2>
+          <p class="section-desc">
+            Kalbinde aniden bir sıkışma, soğukluk veya küçümseme dürtüsü hissettiğinde ilk 90 saniye kritiktir. Bu etkileşimli zamanlayıcı, <strong>Kişisel Muhasebe Rehberi</strong>’ndeki 4 aşamalı acil müdahale protokolünü adım adım uygulamanı sağlar.
+          </p>
+        </div>
+
+        <div class="timer-shell">
+          <div class="timer-visual-col">
+            <div class="timer-ring-wrap">
+              <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="timer-ring-bg" cx="110" cy="110" r="96"></circle>
+                <circle class="timer-ring-progress" id="timer-ring-progress" cx="110" cy="110" r="96"></circle>
+              </svg>
+              <div class="timer-center">
+                <span class="timer-countdown" id="timer-countdown">01:30</span>
+                <span class="timer-sublabel" id="timer-phase-badge">Adım 1 / 4 • 0–20 sn</span>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" class="btn btn-primary" id="btn-timer-start">
+                <span>Protokolü Başlat</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-timer-next">
+                <span>Sonraki Adım →</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-timer-reset">
+                <span>Sıfırla</span>
+              </button>
+            </div>
+
+            <div class="timer-meta-row">
+              <button type="button" class="timer-sound-btn" id="btn-timer-sound" aria-pressed="false">
+                <span aria-hidden="true">🔇</span>
+                <span>Geçiş Sesi: Kapalı</span>
+              </button>
+              <span class="timer-completed-count" id="timer-completed-count">0 kez tamamlandı</span>
+            </div>
+          </div>
+
+          <div class="timer-guide-col">
+            <div class="timer-phase-steps" id="timer-phase-steps" role="tablist" aria-label="90 saniye protokol adımları">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <article class="timer-active-card" aria-live="polite">
+              <h3 class="timer-phase-title" id="timer-phase-title">1. Fark Et ve Adını Koy</h3>
+              <p class="timer-phase-cue" id="timer-phase-cue"></p>
+              <blockquote class="timer-phase-mantra" id="timer-phase-mantra"></blockquote>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE SELF-ASSESSMENT & COMMUNITY HEALTH TEST -->
+    <section class="section" id="test" aria-labelledby="test-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Bölüm 03 • Bireysel Muhasebe ve Ekip İklimi</p>
           <h2 id="test-heading" class="section-title">Öz-Değerlendirme ve Topluluk Sağlık Testi</h2>
           <p class="section-desc">
             Kıyaslama eğilimi, sıfır toplamlı oyun algısı, başkasının başarısını takdir etme ve topluluk güveni eksenlerinde hazırlanmış <strong>8 soruluk</strong> analizi yanıtlayın. Sonuçta mevcut ikliminizi ve size özel çözüm reçetesini görün.
@@ -249,6 +322,8 @@
         </div>
 
         <div class="assessment-shell">
+          <div class="quiz-last-record" id="quiz-last-record" hidden></div>
+
           <div class="assessment-topbar">
             <div class="progress-meta">
               <span id="quiz-progress-text">0 / 8 soru yanıtlandı</span>
@@ -339,15 +414,73 @@
       </div>
     </section>
 
-    <!-- SECTION 3: UNIVERSAL THOUGHT QUOTE EXPLORER -->
+    <!-- SECTION 4: 7-DAY HEART INTEGRITY & GIPTA PROGRAM -->
+    <section class="section section-alt" id="program" aria-labelledby="program-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Bölüm 04 • Bilinçli Tekrarla Kalp Alışkanlığı İnşası</p>
+          <h2 id="program-heading" class="section-title">7 Günlük Kalp Selameti ve Gıpta Programı</h2>
+          <p class="section-desc">
+            Her gün için 1 tefekkür, 1 gözlem ve 1 somut pratik ödevden oluşan haftalık arınma programı. İlerlemeniz ve kısa muhasebe notlarınız tarayıcınızda güvenle saklanır ve dilediğinizde Markdown günlüğü olarak dışa aktarılabilir.
+          </p>
+        </div>
+
+        <div class="program-shell">
+          <div class="program-topbar">
+            <div class="progress-meta">
+              <span id="program-progress-text">0 / 7 gün tamamlandı</span>
+              <span id="program-progress-pct">0%</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="program-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="program-days-nav" id="program-days-nav" role="tablist" aria-label="7 günlük program günleri">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="program-day-card" id="program-day-card" aria-live="polite">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="program-footer-actions">
+            <button type="button" class="btn btn-secondary" id="btn-copy-journal">
+              <span>Günlüğü Kopyala</span>
+            </button>
+            <button type="button" class="btn btn-emerald-outline" id="btn-export-journal">
+              <span>Markdown (.md) İndir</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: UNIVERSAL THOUGHT QUOTE EXPLORER -->
     <section class="section" id="alintilar" aria-labelledby="quotes-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">Bölüm 03 • Doğu’dan Batı’ya Ortak Teşhis</p>
+          <p class="section-kicker">Bölüm 05 • Doğu’dan Batı’ya Ortak Teşhis</p>
           <h2 id="quotes-heading" class="section-title">Evrensel Düşünce Tarihi Alıntı Gezgini</h2>
           <p class="section-desc">
-            Risale-i Nur’dan Antik Yunan’a, İslam tasavvufundan modern sosyoloji ve dünya edebiyatına kadar düşünürlerin haset, <em>ressentiment</em> ve toplumsal çürüme üzerine keskin tespitlerini filtreleyin veya anahtar kelimeyle arayın.
+            Risale-i Nur’dan Antik Yunan’a, İslam tasavvufundan modern sosyoloji, oyun teorisi ve dünya edebiyatına kadar düşünürlerin keskin tespitlerini filtreleyin, etiketlere tıklayarak arayın veya favorilerinize kaydedin.
           </p>
+        </div>
+
+        <!-- Daily / Random Spotlight -->
+        <div class="spotlight-card">
+          <div class="spotlight-top">
+            <span class="spotlight-kicker">✦ Tefekkür Kartı</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-random-quote">
+              <span>Yeni Tefekkür Getir ↻</span>
+            </button>
+          </div>
+          <blockquote class="spotlight-quote" id="spotlight-quote"></blockquote>
+          <div class="spotlight-meta">
+            <strong id="spotlight-author"></strong>
+            <span aria-hidden="true">•</span>
+            <span id="spotlight-work"></span>
+          </div>
         </div>
 
         <div class="explorer-toolbar">
@@ -370,7 +503,7 @@
         </div>
 
         <div class="explorer-meta">
-          <p id="quote-count-text" aria-live="polite">22 alıntı gösteriliyor</p>
+          <p id="quote-count-text" aria-live="polite">29 alıntı gösteriliyor</p>
         </div>
 
         <div class="quotes-grid" id="quotes-grid">
@@ -384,19 +517,48 @@
       </div>
     </section>
 
-    <!-- SECTION 4: COMMUNITY PROTOCOL SUMMARY CARDS -->
+    <!-- SECTION 6: COMMUNITY PROTOCOL SUMMARY CARDS & CHARTER GENERATOR -->
     <section class="section section-alt" id="protokol" aria-labelledby="protocol-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">Bölüm 04 • Ekipler ve Topluluklar İçin Anayasal Çerçeve</p>
-          <h2 id="protocol-heading" class="section-title">Topluluk Protokolü Özet Kartları</h2>
+          <p class="section-kicker">Bölüm 06 • Ekipler ve Topluluklar İçin Anayasal Çerçeve</p>
+          <h2 id="protocol-heading" class="section-title">Hüsnüzan ve Tefânî Topluluk Protokolü</h2>
           <p class="section-desc">
-            Bir toplulukta, ekipte veya organizasyonda haset virüsünü kaynağından kurutmak için beş temel ilke. Kendi ekibinizde uygulamaya karar verdiğiniz ilkeleri işaretleyebilirsiniz.
+            Bir toplulukta, yazılım ekibinde, kulüpte veya organizasyonda haset virüsünü kaynağından kurutmak için <strong>7 anayasal madde</strong>. Ekibinizde benimsemek istediğiniz maddeleri seçin ve anında özel bir <strong>Ekip Taahhütnamesi (.md)</strong> oluşturun.
           </p>
+        </div>
+
+        <div class="protocol-toolbar">
+          <span class="protocol-status-pill" id="protocol-adopted-count">0 / 7 madde seçildi</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-adopt-all">Tüm 7 Maddeyi Seç</button>
         </div>
 
         <div class="protocol-grid" id="protocol-grid">
           <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Team Charter Generator -->
+        <div class="charter-box">
+          <div class="charter-head">
+            <div>
+              <h3>Özel Ekip Protokolü / Taahhütname Oluşturucu</h3>
+              <p>Seçtiğiniz anayasal maddeleri ekibinizin adıyla hazır bir Markdown dosyasına dönüştürüp deponuza veya Notion sayfanıza ekleyin.</p>
+            </div>
+          </div>
+          <div class="charter-controls">
+            <label for="team-name-input" class="sr-only">Topluluk veya Ekip Adı</label>
+            <input
+              type="text"
+              id="team-name-input"
+              class="charter-input"
+              placeholder="Topluluk / Ekip adı (örn. Açık Kaynak Mühendislik Ekibi)"
+              maxlength="80"
+            >
+            <div class="charter-buttons">
+              <button type="button" class="btn btn-secondary" id="btn-copy-charter">Markdown Kopyala</button>
+              <button type="button" class="btn btn-primary" id="btn-download-charter">Taahhütnameyi İndir (.md)</button>
+            </div>
+          </div>
         </div>
 
         <!-- Algorithm Reference Matrix -->
@@ -462,8 +624,9 @@
             <span class="brand-text">Kotulugun-Koku-Hased</span>
           </div>
           <p class="footer-note">
-            Sıfır bağımlılıklı, açık kaynak felsefi analiz ve topluluk sağlığı rehberi. Tarayıcıda doğrudan veya GitHub Pages üzerinden çalışır.
+            Sıfır bağımlılıklı, açık kaynak felsefi analiz ve topluluk sağlığı rehberi. Tüm ilerleme ve notlar yalnızca kendi tarayıcınızda (localStorage) saklanır.
           </p>
+          <button type="button" class="btn-link-muted" id="btn-clear-storage">Kayıtlı yerel verileri sıfırla</button>
         </div>
 
         <div class="footer-links-col">
@@ -472,6 +635,9 @@
             <li><a href="../README.md">Ana Manifesto (README.md)</a></li>
             <li><a href="../docs/01-kozmik-ve-tarihsel-kokenler.md">01 — Kozmik ve Tarihsel Kökenler</a></li>
             <li><a href="../docs/02-risale-i-nur-perspektifi.md">02 — Risale-i Nur Perspektifi</a></li>
+            <li><a href="../docs/04-psikoloji-ve-oyun-teorisi.md">04 — Psikoloji ve Oyun Teorisi</a></li>
+            <li><a href="../docs/05-vaka-analizleri-ve-modern-cozumler.md">05 — Modern Vaka Analizleri</a></li>
+            <li><a href="../protokol/TOPLULUK-PROTOKOLU.md">Topluluk Protokolü v1.0</a></li>
           </ul>
         </div>
 
@@ -479,9 +645,11 @@
           <h4>Hızlı Gezinme</h4>
           <ul>
             <li><a href="#simulator">Mecra Değiştirme Simülatörü</a></li>
+            <li><a href="#yangin-sondurucu">90 Saniyelik Yangın Söndürücü</a></li>
             <li><a href="#test">8 Soruluk Sağlık Testi</a></li>
+            <li><a href="#program">7 Günlük Kalp Selameti Programı</a></li>
             <li><a href="#alintilar">Evrensel Alıntı Gezgini</a></li>
-            <li><a href="#protokol">Topluluk Protokolü</a></li>
+            <li><a href="#protokol">Topluluk Protokolü &amp; Taahhütname</a></li>
           </ul>
         </div>
       </div>
