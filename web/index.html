@@ -50,12 +50,24 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="Ana menü">
         <a href="#simulator" class="nav-link">Simülatör</a>
-        <a href="#yangin-sondurucu" class="nav-link">90 Sn Protokol</a>
-        <a href="#test" class="nav-link">Sağlık Testi</a>
-        <a href="#program" class="nav-link">7 Günlük Program</a>
+        <a href="#oyun-teorisi" class="nav-link">Oyun Teorisi</a>
+        <a href="#yangin-sondurucu" class="nav-link">90 Sn</a>
+        <a href="#test" class="nav-link">Test</a>
+        <a href="#program" class="nav-link">7 Gün</a>
         <a href="#alintilar" class="nav-link">Alıntılar</a>
+        <a href="#sozluk" class="nav-link">Sözlük</a>
         <a href="#protokol" class="nav-link">Protokol</a>
       </nav>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="btn-theme-toggle"
+        aria-label="Açık veya koyu tema değiştir"
+        title="Tema değiştir"
+      >
+        <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+      </button>
     </div>
   </header>
 
@@ -250,6 +262,83 @@
       </div>
     </section>
 
+    <!-- SECTION 1B: GAME THEORY INTERACTIVE LAB -->
+    <section class="section section-alt" id="oyun-teorisi" aria-labelledby="gt-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Oyun Teorisi Laboratuvarı • 10 Turluk Strateji Simülasyonu</p>
+          <h2 id="gt-heading" class="section-title">Yengeç Sepeti vs. Tefânî Simülasyonu</h2>
+          <p class="section-desc">
+            Bir ekipte veya toplulukta baskın kültürün 10 tur (10 proje döngüsü) sonunda <strong>Toplam Ekosistem Değeri</strong>, <strong>Bireysel Kazanç</strong> ve <strong>Güven Endeksi</strong> üzerindeki matematiksel etkisini canlı olarak test edin.
+          </p>
+        </div>
+
+        <div class="gt-shell">
+          <div class="gt-top-controls">
+            <div class="gt-strategy-group" role="tablist" aria-label="Oyun teorisi stratejileri" id="gt-strategy-tabs">
+              <button type="button" role="tab" class="gt-strat-btn" data-strategy="hased" aria-selected="false">
+                <span class="gt-strat-tag">Negatif Toplam</span>
+                <strong>🔥 Yıkıcı Hased (Yengeç Sepeti)</strong>
+              </button>
+              <button type="button" role="tab" class="gt-strat-btn" data-strategy="rekabet" aria-selected="false">
+                <span class="gt-strat-tag">Sıfır Toplam</span>
+                <strong>⚖️ Dar Rekabet (Sabit Pasta)</strong>
+              </button>
+              <button type="button" role="tab" class="gt-strat-btn is-active" data-strategy="tefani" aria-selected="true">
+                <span class="gt-strat-tag">Pozitif Toplam</span>
+                <strong>✨ Tefânî &amp; Gıpta (Ortak Şirket)</strong>
+              </button>
+            </div>
+
+            <div class="gt-action-bar">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-gt-step">+1 Tur Oyna</button>
+              <button type="button" class="btn btn-emerald-outline btn-sm" id="btn-gt-run-all">10 Turu Simüle Et</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-gt-reset">Sıfırla</button>
+            </div>
+          </div>
+
+          <div class="gt-kpis">
+            <div class="gt-kpi-card">
+              <span class="gt-kpi-label">Mevcut Tur</span>
+              <span class="gt-kpi-val" id="gt-round-badge">0 / 10</span>
+            </div>
+            <div class="gt-kpi-card">
+              <span class="gt-kpi-label">Ekosistem Değeri</span>
+              <span class="gt-kpi-val" id="gt-ecosystem-val">100</span>
+            </div>
+            <div class="gt-kpi-card">
+              <span class="gt-kpi-label">Bireysel Kazanç</span>
+              <span class="gt-kpi-val" id="gt-individual-val">25</span>
+            </div>
+            <div class="gt-kpi-card">
+              <span class="gt-kpi-label">Güven Endeksi</span>
+              <span class="gt-kpi-val" id="gt-trust-val">%70</span>
+            </div>
+          </div>
+
+          <div class="gt-visual-grid">
+            <div class="gt-chart-card">
+              <div class="gt-chart-head">
+                <h3>10 Turluk Ekosistem Değeri Karşılaştırması</h3>
+                <div class="gt-legend">
+                  <span class="gt-leg-item"><i class="dot-emerald"></i>Tefânî</span>
+                  <span class="gt-leg-item"><i class="dot-amber"></i>Dar Rekabet</span>
+                  <span class="gt-leg-item"><i class="dot-crimson"></i>Yıkıcı Hased</span>
+                </div>
+              </div>
+              <svg id="gt-chart-svg" class="gt-chart-svg" viewBox="0 0 600 240" role="img" aria-label="Oyun teorisi 10 tur ekosistem değeri grafiği"></svg>
+            </div>
+
+            <div class="gt-log-card">
+              <h3>Tur Günlüğü &amp; Sistem Çıktısı</h3>
+              <p class="gt-strategy-desc" id="gt-strategy-desc"></p>
+              <ul class="gt-log-list" id="gt-log-list" aria-live="polite"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 2: 90-SECOND EMERGENCY PROTOCOL TIMER -->
     <section class="section section-alt" id="yangin-sondurucu" aria-labelledby="timer-heading">
       <div class="container">
@@ -388,9 +477,15 @@
 
             <p class="result-summary" id="result-summary"></p>
 
-            <!-- 4 Dimension Breakdown -->
-            <div class="dimensions-grid" id="dimensions-grid">
-              <!-- Populated dynamically -->
+            <!-- 4 Dimension Breakdown + Radar Chart -->
+            <div class="result-analysis-grid">
+              <div class="radar-card">
+                <h4 class="radar-title">4 Eksenli Denge Haritası</h4>
+                <svg id="result-radar-svg" class="radar-svg" viewBox="0 0 260 240" role="img" aria-label="4 eksenli öz-değerlendirme denge grafiği"></svg>
+              </div>
+              <div class="dimensions-grid" id="dimensions-grid">
+                <!-- Populated dynamically -->
+              </div>
             </div>
 
             <!-- Personalized Prescriptions -->
@@ -517,6 +612,40 @@
       </div>
     </section>
 
+    <!-- SECTION 5B: INTERACTIVE INTERDISCIPLINARY GLOSSARY -->
+    <section class="section section-alt" id="sozluk" aria-labelledby="glossary-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Disiplinlerarası Kavram Haritası • Hızlı Referans</p>
+          <h2 id="glossary-heading" class="section-title">Kavramlar Sözlüğü</h2>
+          <p class="section-desc">
+            Risale-i Nur terminolojisi, antik/modern felsefe, sosyal psikoloji ve oyun teorisindeki temel kavramları tek bir alanda filtreleyin veya arayın.
+          </p>
+        </div>
+
+        <div class="explorer-toolbar">
+          <div class="category-filters" role="group" aria-label="Sözlük kategori filtreleri" id="glossary-filters"></div>
+          <div class="search-wrap">
+            <label for="glossary-search" class="sr-only">Sözlükte ara</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="glossary-search"
+              class="search-input"
+              placeholder="Kavram ara (örn. Tefânî, Ressentiment, Schadenfreude, Phthonos)..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="explorer-meta">
+          <p id="glossary-count-text" aria-live="polite">18 kavram gösteriliyor</p>
+        </div>
+
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </div>
+    </section>
+
     <!-- SECTION 6: COMMUNITY PROTOCOL SUMMARY CARDS & CHARTER GENERATOR -->
     <section class="section section-alt" id="protokol" aria-labelledby="protocol-heading">
       <div class="container">
@@ -637,7 +766,9 @@
             <li><a href="../docs/02-risale-i-nur-perspektifi.md">02 — Risale-i Nur Perspektifi</a></li>
             <li><a href="../docs/04-psikoloji-ve-oyun-teorisi.md">04 — Psikoloji ve Oyun Teorisi</a></li>
             <li><a href="../docs/05-vaka-analizleri-ve-modern-cozumler.md">05 — Modern Vaka Analizleri</a></li>
+            <li><a href="../docs/06-kavramlar-sozlugu.md">06 — Kavramlar Sözlüğü</a></li>
             <li><a href="../protokol/TOPLULUK-PROTOKOLU.md">Topluluk Protokolü v1.0</a></li>
+            <li><a href="../protokol/ATOLYE-VE-KOLAYLASTIRICI-REHBERI.md">60 Dk Ekip Atölyesi Rehberi</a></li>
           </ul>
         </div>
 

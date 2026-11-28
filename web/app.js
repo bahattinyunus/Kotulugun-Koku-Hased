@@ -714,9 +714,14 @@
      7. STATE & PERSISTENCE (localStorage)
      ======================================================================== */
   const state = {
+    theme: 'dark',
     activeScenarioId: SCENARIOS[0].id,
     practicedScenarios: new Set(),
     simView: 'both',
+    gtStrategy: 'tefani',
+    gtRound: 0,
+    glossaryCategory: 'Tümü',
+    glossaryQuery: '',
     activeCategory: 'Tümü',
     searchQuery: '',
     favoriteQuotes: new Set(),
@@ -760,6 +765,9 @@
       if (typeof saved.teamName === 'string') {
         state.teamName = saved.teamName;
       }
+      if (saved.theme === 'light' || saved.theme === 'dark') {
+        state.theme = saved.theme;
+      }
     } catch {
       // Ignore storage errors (e.g. private browsing restrictions)
     }
@@ -768,6 +776,7 @@
   function savePersistedState() {
     try {
       const payload = {
+        theme: state.theme,
         practicedScenarios: Array.from(state.practicedScenarios),
         favoriteQuotes: Array.from(state.favoriteQuotes),
         adoptedPrinciples: Array.from(state.adoptedPrinciples),
@@ -910,8 +919,25 @@
       });
     }
 
+    // Theme Toggle (Dark / Light)
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    const themeIcon = document.getElementById('theme-toggle-icon');
+    const applyTheme = (mode) => {
+      document.documentElement.setAttribute('data-theme', mode);
+      if (themeIcon) themeIcon.textContent = mode === 'light' ? '☾' : '☀';
+    };
+    applyTheme(state.theme);
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(state.theme);
+        savePersistedState();
+        showToast(state.theme === 'light' ? 'Açık parşömen temasına geçildi.' : 'Koyu obsidyen temasına geçildi.');
+      });
+    }
+
     // Active section highlight on scroll
-    const sections = ['simulator', 'yangin-sondurucu', 'test', 'program', 'alintilar', 'protokol']
+    const sections = ['simulator', 'oyun-teorisi', 'yangin-sondurucu', 'test', 'program', 'alintilar', 'sozluk', 'protokol']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link'));
@@ -1450,6 +1476,8 @@
       })
       .join('');
 
+    renderRadarChart(dimScores);
+
     const sortedDims = [...dimScores].sort((a, b) => a.pct - b.pct);
     const targetPrescriptions =
       overallPct >= 85
@@ -1931,16 +1959,310 @@
   }
 
   /* ========================================================================
-     16. BOOTSTRAP
+     16. V3 MODULES — GAME THEORY LAB, RADAR CHART & GLOSSARY
+     ======================================================================== */
+  const GT_STRATEGIES = {
+    hased: {
+      name: 'Yıkıcı Hased (Yengeç Sepeti)',
+      color: '#e05252',
+      desc: 'Her turda üyeler rakibini yavaşlatmak için bilgi saklar ve pasif sabotaj yapar. Kısa vadeli ego tatmini uğruna toplam ekosistem hızla küçülür (Negatif Toplam).',
+      series: [
+        { eco: 100, ind: 25, trust: 70, note: 'Başlangıç dengesi: Ekip potansiyeli yüksek.' },
+        { eco: 94, ind: 23, trust: 60, note: 'Tur 1: Bilgi saklama ve imalı eleştiriler başladı.' },
+        { eco: 86, ind: 21, trust: 50, note: 'Tur 2: PR ve iş akışlarında kasıtlı gecikmeler arttı.' },
+        { eco: 78, ind: 19, trust: 42, note: 'Tur 3: Kulis grupları oluştu, ortak toplantılar verimsizleşti.' },
+        { eco: 69, ind: 17, trust: 34, note: 'Tur 4: Yengeç sepeti etkisi — öne çıkan fikirler budandı.' },
+        { eco: 61, ind: 15, trust: 27, note: 'Tur 5: En üretken üyeler sessiz istifaya (quiet quitting) geçti.' },
+        { eco: 53, ind: 13, trust: 21, note: 'Tur 6: Hatalar gizlenmeye başladı, işlem maliyeti fırladı.' },
+        { eco: 46, ind: 11, trust: 16, note: 'Tur 7: Ekip içi soğuk savaş ürün kalitesini vurdu.' },
+        { eco: 40, ind: 10, trust: 12, note: 'Tur 8: Yetenek kaybı yaşandı, kritik bilgi kişiyle birlikte gitti.' },
+        { eco: 35, ind: 9, trust: 9, note: 'Tur 9: Negatif toplamlı çöküş — herkes kaybetti.' },
+        { eco: 30, ind: 7, trust: 6, note: 'Tur 10 Sonuç: İçerideki haset en metin kaleyi içten yıktı.' }
+      ]
+    },
+    rekabet: {
+      name: 'Dar Rekabet (Sıfır Toplam)',
+      color: '#f6b93b',
+      desc: 'Açık sabotaj yoktur ancak herkes başarıyı sabit bir pasta olarak görür. Bilgi yalnızca mecbur kalındıkça paylaşılır; sistem vasatlık platosunda sıkışır.',
+      series: [
+        { eco: 100, ind: 25, trust: 70, note: 'Başlangıç dengesi: Standart ekip performansı.' },
+        { eco: 102, ind: 26, trust: 66, note: 'Tur 1: Bireysel hedefler öne çıktı, iş birliği azaldı.' },
+        { eco: 103, ind: 26, trust: 62, note: 'Tur 2: Herkes kendi vitrinine odaklandı.' },
+        { eco: 104, ind: 26, trust: 59, note: 'Tur 3: Silolaşma başladı; ekipler arası bilgi akışı yavaşladı.' },
+        { eco: 105, ind: 26, trust: 56, note: 'Tur 4: Sıfır toplam algısı yüzünden riskli yeniliklerden kaçınıldı.' },
+        { eco: 104, ind: 26, trust: 54, note: 'Tur 5: Aynı hatalar farklı masalarda tekrar edildi.' },
+        { eco: 106, ind: 27, trust: 52, note: 'Tur 6: Ortalama çıktı korundu ama sinerji oluşmadı.' },
+        { eco: 106, ind: 26, trust: 50, note: 'Tur 7: Seçici sessizlik ve düşük takdir iklimi yerleşti.' },
+        { eco: 107, ind: 27, trust: 49, note: 'Tur 8: Vasatlık dengesi (düşük verimli Nash dengesi).' },
+        { eco: 108, ind: 27, trust: 48, note: 'Tur 9: Kişisel puanlar sabit, kurumsal sıçrama yok.' },
+        { eco: 108, ind: 27, trust: 47, note: 'Tur 10 Sonuç: Hayatta kalındı ama potansiyelin çok altında kalındı.' }
+      ]
+    },
+    tefani: {
+      name: 'Tefânî & Gıpta (Pozitif Toplam)',
+      color: '#10b981',
+      desc: 'Bilgi paylaşıldıkça çoğalır (non-rival good). Her üye arkadaşının başarısını ortak kazanç sayar, açık takdir ve mentorlukla toplam ekosistem katlanır.',
+      series: [
+        { eco: 100, ind: 25, trust: 70, note: 'Başlangıç dengesi: Ortak vizyon etrafında toplanıldı.' },
+        { eco: 112, ind: 28, trust: 75, note: 'Tur 1: İlk açık takdir ve yöntem paylaşımı yapıldı.' },
+        { eco: 126, ind: 32, trust: 80, note: 'Tur 2: Kıdemli üyeler mentorlukla gençleri hızla yükseltti.' },
+        { eco: 143, ind: 36, trust: 84, note: 'Tur 3: Psikolojik güvenlik arttı; hatalar erkenden çözüldü.' },
+        { eco: 162, ind: 41, trust: 88, note: 'Tur 4: Gıpta kültürü — iyi pratikler tüm ekibe yayıldı.' },
+        { eco: 184, ind: 46, trust: 91, note: 'Tur 5: Savunma ve kulis maliyeti sıfırlandı, enerji üretime aktı.' },
+        { eco: 208, ind: 52, trust: 93, note: 'Tur 6: Ağ etkisi (network effect) ile yenilik hızı katlandı.' },
+        { eco: 235, ind: 59, trust: 95, note: 'Tur 7: Ekip dışarıdan da en nitelikli yetenekleri çekti.' },
+        { eco: 264, ind: 66, trust: 97, note: 'Tur 8: Ortak şahs-ı manevi — herkes birbirinin ışığıyla büyüdü.' },
+        { eco: 295, ind: 74, trust: 98, note: 'Tur 9: Pozitif toplamlı bileşik büyüme zirveye yaklaştı.' },
+        { eco: 330, ind: 83, trust: 99, note: 'Tur 10 Sonuç: Ekosistem 3.3x büyüdü; bireysel kazanç da en yüksek seviyede!' }
+      ]
+    }
+  };
+
+  function renderGameTheoryChart() {
+    const svg = document.getElementById('gt-chart-svg');
+    if (!svg) return;
+
+    const W = 600;
+    const H = 240;
+    const padL = 44;
+    const padR = 20;
+    const padT = 18;
+    const padB = 30;
+    const innerW = W - padL - padR;
+    const innerH = H - padT - padB;
+    const maxY = 340;
+
+    const xFor = (r) => padL + (r / 10) * innerW;
+    const yFor = (v) => padT + innerH - (v / maxY) * innerH;
+
+    let gridLines = '';
+    [0, 100, 200, 300].forEach((val) => {
+      const y = yFor(val);
+      gridLines += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(168,177,196,0.16)" stroke-dasharray="4 4"/>`;
+      gridLines += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#768096" font-size="11">${val}</text>`;
+    });
+
+    let xLabels = '';
+    for (let r = 0; r <= 10; r += 2) {
+      xLabels += `<text x="${xFor(r)}" y="${H - 8}" text-anchor="middle" fill="#768096" font-size="11">T${r}</text>`;
+    }
+
+    const drawPath = (key) => {
+      const strat = GT_STRATEGIES[key];
+      const isSelected = key === state.gtStrategy;
+      const limit = isSelected ? state.gtRound : Math.max(state.gtRound, 10);
+      const pts = strat.series
+        .slice(0, limit + 1)
+        .map((pt, i) => `${xFor(i).toFixed(1)},${yFor(pt.eco).toFixed(1)}`)
+        .join(' ');
+      const last = strat.series[Math.min(limit, 10)];
+      const opacity = isSelected ? '1' : '0.32';
+      const strokeW = isSelected ? '3.2' : '1.8';
+      return `
+        <polyline fill="none" stroke="${strat.color}" stroke-width="${strokeW}" stroke-opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+        <circle cx="${xFor(Math.min(limit, 10)).toFixed(1)}" cy="${yFor(last.eco).toFixed(1)}" r="${isSelected ? 5 : 3}" fill="${strat.color}" fill-opacity="${opacity}" />
+      `;
+    };
+
+    svg.innerHTML = gridLines + xLabels + drawPath('hased') + drawPath('rekabet') + drawPath('tefani');
+  }
+
+  function renderGameTheoryUI() {
+    const strat = GT_STRATEGIES[state.gtStrategy];
+    const current = strat.series[state.gtRound];
+
+    document.getElementById('gt-round-badge').textContent = `${state.gtRound} / 10`;
+    document.getElementById('gt-ecosystem-val').textContent = String(current.eco);
+    document.getElementById('gt-individual-val').textContent = String(current.ind);
+    document.getElementById('gt-trust-val').textContent = `%${current.trust}`;
+    document.getElementById('gt-strategy-desc').textContent = strat.desc;
+
+    const logList = document.getElementById('gt-log-list');
+    logList.innerHTML = '';
+    for (let r = state.gtRound; r >= 0; r -= 1) {
+      const item = strat.series[r];
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>T${r} (Ekosistem: ${item.eco}, Güven: %${item.trust}):</strong> ${item.note}`;
+      logList.appendChild(li);
+    }
+
+    document.querySelectorAll('#gt-strategy-tabs .gt-strat-btn').forEach((btn) => {
+      const active = btn.dataset.strategy === state.gtStrategy;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    renderGameTheoryChart();
+  }
+
+  function initGameTheoryLab() {
+    if (!document.getElementById('gt-chart-svg')) return;
+    renderGameTheoryUI();
+
+    document.querySelectorAll('#gt-strategy-tabs .gt-strat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gtStrategy = btn.dataset.strategy;
+        renderGameTheoryUI();
+      });
+    });
+
+    document.getElementById('btn-gt-step').addEventListener('click', () => {
+      if (state.gtRound < 10) {
+        state.gtRound += 1;
+        renderGameTheoryUI();
+      } else {
+        showToast('10. tura ulaşıldı. Farklı bir strateji seçebilir veya sıfırlayabilirsiniz.');
+      }
+    });
+
+    document.getElementById('btn-gt-run-all').addEventListener('click', () => {
+      state.gtRound = 10;
+      renderGameTheoryUI();
+      showToast(`${GT_STRATEGIES[state.gtStrategy].name} için 10 tur simüle edildi.`);
+    });
+
+    document.getElementById('btn-gt-reset').addEventListener('click', () => {
+      state.gtRound = 0;
+      renderGameTheoryUI();
+    });
+  }
+
+  function renderRadarChart(dimScores) {
+    const svg = document.getElementById('result-radar-svg');
+    if (!svg || dimScores.length < 4) return;
+
+    const cx = 130;
+    const cy = 120;
+    const maxR = 78;
+    const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI]; // Top, Right, Bottom, Left
+    const labels = ['Kıyaslama', 'Sıfır Toplam', 'Takdir', 'Tefânî'];
+
+    const pt = (angle, ratio) => [
+      cx + Math.cos(angle) * maxR * ratio,
+      cy + Math.sin(angle) * maxR * ratio
+    ];
+
+    let rings = '';
+    [0.25, 0.5, 0.75, 1].forEach((r) => {
+      const poly = angles.map((a) => pt(a, r).map((v) => v.toFixed(1)).join(',')).join(' ');
+      rings += `<polygon points="${poly}" fill="none" stroke="rgba(168,177,196,0.22)" stroke-width="1"/>`;
+    });
+
+    let axes = '';
+    angles.forEach((a, idx) => {
+      const [x, y] = pt(a, 1);
+      const [lx, ly] = pt(a, 1.24);
+      axes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(168,177,196,0.2)"/>`;
+      axes += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#a8b1c4" font-size="11" font-weight="600">${labels[idx]}</text>`;
+    });
+
+    const dataPts = dimScores.slice(0, 4).map((d, idx) => pt(angles[idx], Math.max(0.08, d.pct / 100)));
+    const dataPoly = dataPts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+    const dots = dataPts
+      .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#10b981" stroke="#0b0d12" stroke-width="1.5"/>`)
+      .join('');
+
+    svg.innerHTML = `
+      ${rings}
+      ${axes}
+      <polygon points="${dataPoly}" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="2.2"/>
+      ${dots}
+    `;
+  }
+
+  const GLOSSARY_TERMS = [
+    { term: 'Hased', cat: 'Risale-i Nur & İslam', origin: '22. Mektup • Arapça (h-s-d)', def: 'Başkasındaki nimetin veya başarının ondan gitmesini (zevalini) istemek; hem öz-yıkım hem de ilahi taksimata itiraz barındırır.' },
+    { term: 'Gıpta', cat: 'Risale-i Nur & İslam', origin: '9. & 29. Mektup', def: 'Başkasındaki nimetin onda kalmasını dileyerek benzerinin veya daha hayırlısının kendisine de nasip olmasını arzu etmek.' },
+    { term: 'Tefânî', cat: 'Risale-i Nur & İslam', origin: '21. Lem’a (İhlas Risalesi)', def: 'Ortak bir gaye etrafında bireysel egoyu geri plana çekip kardeşinin meziyeti ve başarısıyla kendi başarısı gibi iftihar etmek.' },
+    { term: 'Şahs-ı Manevi', cat: 'Risale-i Nur & İslam', origin: '21. Lem’a & Lahikalar', def: 'Tekil çabaların ötesinde, ortak niyet, güven ve dayanışmayla oluşan kolektif manevi kişilik ve kurumsal sinerji.' },
+    { term: 'Hüsnüzan', cat: 'Risale-i Nur & İslam', origin: '22. Mektup • İslam Ahlakı', def: 'Somut bir delil olmadıkça muhatabın söz ve eylemini en hayırlı niyete yormak; niyet okuma yasağının temeli.' },
+    { term: 'Muaccel Ceza', cat: 'Risale-i Nur & İslam', origin: '28. Lem’a, 22. Nükte', def: 'Hasedin dünyada peşin olarak verdiği azap: Hâsid, kıskandığı sürece kendi kalbini yakar; mahsudun zararı ise azdır veya yoktur.' },
+    { term: 'Mecra Değiştirme', cat: 'Risale-i Nur & İslam', origin: '9. & 29. Mektup', def: 'Fıtrattaki rekabet damarını kökten yok etmeye çalışmak yerine yönünü yıkıcı hasetten hayırlı yarışa (gıptaya) çevirmek.' },
+    { term: 'Phthonos', cat: 'Felsefe & Sosyoloji', origin: 'Aristoteles (Retorik) • Platon', def: 'Antik Yunancada yıkıcı haset: Benzer konumdaki birinin iyiliğinden sırf onda var diye acı duymak ve elinden gitmesini istemek.' },
+    { term: 'Zêlos', cat: 'Felsefe & Sosyoloji', origin: 'Aristoteles (Retorik)', def: 'Antik Yunancada soylu öykünme (gıpta): Başkasının erdemini ve başarısını kendini geliştirmek için harekete geçirici ilham saymak.' },
+    { term: 'Ressentiment', cat: 'Felsefe & Sosyoloji', origin: 'Friedrich Nietzsche', def: 'Güçsüzlük ve yetersizlikten doğan bastırılmış hıncın, kendi üretemediği yüksek değerleri aşağılayarak sahte bir ahlaki üstünlük kurması.' },
+    { term: 'Eşitleme (Levelling)', cat: 'Felsefe & Sosyoloji', origin: 'Søren Kierkegaard', def: 'Haset dolu kitle toplumunda kimsenin diğerlerinden bir baş uzun olmasına izin vermeyen, herkesi aynı vasatlığa budayan baskı.' },
+    { term: 'Mimetik Arzu', cat: 'Felsefe & Sosyoloji', origin: 'René Girard', def: 'İnsanların nesneleri kendi değerleri için değil, başkaları onları arzuladığı için taklit yoluyla istemesi; rekabet ve şiddet sarmalının kaynağı.' },
+    { term: 'Malicious vs. Benign Envy', cat: 'Psikoloji & Oyun Teorisi', origin: 'Niels van de Ven & Jan Crusius', def: 'Kötü huylu haset (rakibi aşağı çekme / leveling-down) ile iyi huylu gıpta (kendini yukarı çekme / leveling-up) arasındaki deneysel ayrım.' },
+    { term: 'Schadenfreude', cat: 'Psikoloji & Oyun Teorisi', origin: 'Richard H. Smith', def: 'Başkasının başarısızlığından, hatasından veya zor duruma düşmesinden duyulan gizli haz.' },
+    { term: 'Vitrin Asimetrisi', cat: 'Psikoloji & Oyun Teorisi', origin: 'Leon Festinger • Dijital Psikoloji', def: 'Kişinin kendi sahne arkasını (hatalar, yorgunluk) başkalarının yalnızca seçilmiş vitriniyle (ödül, terfi) kıyaslama yanılgısı.' },
+    { term: 'Sıfır Toplamlı Oyun', cat: 'Psikoloji & Oyun Teorisi', origin: 'Oyun Teorisi (ΔA + ΔB = 0)', def: 'Bir oyuncunun kazancının diğerinin kaybına eşit olduğu sabit pasta varsayımı (“bir tek ekmeğe çok mide”).' },
+    { term: 'Yengeç Sepeti Sendromu', cat: 'Psikoloji & Oyun Teorisi', origin: 'Sosyoloji & Oyun Teorisi', def: 'Kovadan çıkmaya çalışan her yengecin alttakilerce aşağı çekilmesi; “ben çıkamıyorsam sen de çıkma” zihniyeti.' },
+    { term: 'Pozitif Toplamlı Oyun', cat: 'Psikoloji & Oyun Teorisi', origin: 'Robert Axelrod (ΔA + ΔB > 0)', def: 'Güven, açık bilgi paylaşımı ve iş birliği sayesinde toplam değerin katlanarak büyüdüğü ve tüm tarafların kazandığı stratejik denge.' }
+  ];
+
+  const GLOSSARY_CATS = ['Tümü', 'Risale-i Nur & İslam', 'Felsefe & Sosyoloji', 'Psikoloji & Oyun Teorisi'];
+
+  function renderGlossary() {
+    const filtersEl = document.getElementById('glossary-filters');
+    const gridEl = document.getElementById('glossary-grid');
+    const countEl = document.getElementById('glossary-count-text');
+    if (!filtersEl || !gridEl) return;
+
+    filtersEl.innerHTML = '';
+    GLOSSARY_CATS.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const active = cat === state.glossaryCategory;
+      btn.className = `filter-pill${active ? ' is-active' : ''}`;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = cat;
+      btn.addEventListener('click', () => {
+        state.glossaryCategory = cat;
+        renderGlossary();
+      });
+      filtersEl.appendChild(btn);
+    });
+
+    const q = normalizeTr(state.glossaryQuery);
+    const list = GLOSSARY_TERMS.filter((item) => {
+      if (state.glossaryCategory !== 'Tümü' && item.cat !== state.glossaryCategory) return false;
+      if (!q) return true;
+      return normalizeTr(`${item.term} ${item.origin} ${item.def} ${item.cat}`).includes(q);
+    });
+
+    countEl.textContent = `${list.length} / ${GLOSSARY_TERMS.length} kavram gösteriliyor`;
+    gridEl.innerHTML = list
+      .map(
+        (item) => `
+        <article class="glossary-card">
+          <div class="glossary-top">
+            <h3 class="glossary-term">${item.term}</h3>
+            <span class="glossary-cat">${item.cat}</span>
+          </div>
+          <span class="glossary-origin">${item.origin}</span>
+          <p class="glossary-def">${item.def}</p>
+        </article>
+      `
+      )
+      .join('');
+  }
+
+  function initGlossary() {
+    if (!document.getElementById('glossary-grid')) return;
+    renderGlossary();
+    const input = document.getElementById('glossary-search');
+    if (input) {
+      input.addEventListener('input', (e) => {
+        state.glossaryQuery = e.target.value;
+        renderGlossary();
+      });
+    }
+  }
+
+  /* ========================================================================
+     17. BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     loadPersistedState();
     initHeroAndNav();
     initSimulator();
+    initGameTheoryLab();
     initEmergencyTimer();
     initQuiz();
     initProgram();
     initQuoteExplorer();
+    initGlossary();
     initProtocolSection();
   });
 })();
