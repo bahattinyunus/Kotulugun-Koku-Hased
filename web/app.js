@@ -1025,6 +1025,86 @@
       work: 'Anna Karenina & İtiraflarım',
       text: 'Kıyaslama başladığı an sevgi biter; insan ancak kendi yolunu başkasınınkiyle ölçmeyi bıraktığında iç huzura erer.',
       tags: ['sevgi', 'huzur', 'kıyas']
+    },
+    {
+      id: 'gl-1',
+      category: 'Vahiy & Hadis',
+      author: 'Tevrat (On Emir)',
+      work: 'Çıkış 20:17',
+      text: 'Komşunun evine, malına ve komşunun sahip olduğu hiçbir şeye tamah etmeyeceksin.',
+      tags: ['on emir', 'tamah', 'evrensel']
+    },
+    {
+      id: 'gl-2',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Lao Tzu',
+      work: 'Tao Te Ching (66. Bölüm)',
+      text: 'Kimseyle yarışmazsan, dünyada seninle yarışabilecek kimse kalmaz; gösterişi bırakan ruh, hasetten de özgürleşir.',
+      tags: ['taoizm', 'uzak doğu', 'yarış']
+    },
+    {
+      id: 'gl-3',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Konfüçyüs',
+      work: 'Konuşmalar (Analects)',
+      text: 'Erdemli insan (Junzi) başkalarının iyiliğini gördüğünde sevinir ve onu örnek alır; küçük insan ise başkasının başarısını gölgeleyip uyumsuzluk üretir.',
+      tags: ['konfüçyüs', 'erdem', 'uzak doğu']
+    },
+    {
+      id: 'gl-4',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Budist Hikmet Geleneği',
+      work: 'Brahmavihāra • Muditā Öğretisi',
+      text: 'Başkasının sevincine ve başarısına hiçbir çıkar gözetmeden saf neşeyle ortak olmak (Muditā), kıskançlık zehrini (Īrṣyā) eriten en yüce zihin disiplinidir.',
+      tags: ['mudita', 'budizm', 'ortak sevinç']
+    },
+    {
+      id: 'gl-5',
+      category: 'Dünya Edebiyatı',
+      author: 'Dante Alighieri',
+      work: 'İlahi Komedya (Araf, XIII. Kanto)',
+      text: 'Dünyada başkalarının ışığına bakmaya tahammül edemeyen hasetçilerin gözleri, Araf’ta demir tellerle dikilmiştir; çünkü haset kendi körlüğünü kendi örer.',
+      tags: ['dante', 'invidia', 'edebiyat']
+    },
+    {
+      id: 'gl-6',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Aziz Thomas Aquinas',
+      work: 'Summa Theologiae (Invidia)',
+      text: 'Haset, başkasının iyiliğini kendi üstünlüğünün eksilmesi olarak görüp bundan derin bir keder duymaktır.',
+      tags: ['aquinas', 'invidia', 'teoloji']
+    },
+    {
+      id: 'gl-7',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Aksel Sandemose',
+      work: 'Jante Yasası (Janteloven)',
+      text: 'Kendini bizden özel sanma, bizden daha zeki veya daha iyi olduğunu düşünme! — Kitle hasedinin bireysel dehayı budayan yazılı olmayan anayasası.',
+      tags: ['janteloven', 'iskandinavya', 'vasatlık']
+    },
+    {
+      id: 'gl-8',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Thorstein Veblen',
+      work: 'Aylak Sınıfın Teorisi',
+      text: 'İnsanlar çoğu zaman ihtiyaç duydukları için değil, komşularını kıskandırmak ve statü yarışında geri kalmamak için gösterişçi tüketim yapar.',
+      tags: ['veblen', 'ekonomi', 'gösteriş']
+    },
+    {
+      id: 'gl-9',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Alexis de Tocqueville',
+      work: 'Amerika’da Demokrasi',
+      text: 'Eşitlik arttıkça insanların birbirine olan hasedi de büyür; çünkü büyük uçurumlara katlanan kalp, hemen yanındaki eşitinin bir adım öne geçmesine tahammül edemez.',
+      tags: ['tocqueville', 'demokrasi', 'eşitlik']
+    },
+    {
+      id: 'gl-10',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Hannah Arendt',
+      work: 'İnsanlık Durumu & Devrim Üzerine',
+      text: 'Kitle toplumunda haset ve gizli hınç siyasallaştığında, ortak kamusal alanı onarmak yerine başarılı olanı cezalandıran yıkıcı bir güce dönüşür.',
+      tags: ['arendt', 'siyaset', 'toplum']
     }
   ];
 
@@ -2613,7 +2693,11 @@
     { term: 'İzâ Hased', cat: 'Risale-i Nur & İslam', origin: 'Felak 113/5 • Tefsir', def: 'Kalpten geçen geçici dürtünün ötesinde, hasedin söz, gıybet, nazar ve sabotajla fiilî şerre dönüştüğü kritik eşik.' },
     { term: 'Kalb-i Selîm', cat: 'Risale-i Nur & İslam', origin: 'Şuarâ 26/89 • Tasavvuf', def: 'Enaniyet, kin ve haset zehrinden arınmış; başkasının iyiliğiyle huzur bulabilen duru kalp.' },
     { term: 'Tall Poppy Syndrome', cat: 'Felsefe & Sosyoloji', origin: 'Sosyoloji & Grup Psikolojisi', def: 'Uzun Gelincik Sendromu: Bir grupta ortalamanın üzerine çıkan başarılı bireyin, grup içi kıskançlık baskısıyla aşağı çekilmesi.' },
-    { term: 'Peer Review Sabotajı', cat: 'Psikoloji & Oyun Teorisi', origin: 'Akademi & Mühendislik Etiği', def: 'Kod veya makale inceleme yetkisini yapıcı katkı yerine rakip görülen kişiyi geciktirmek ve yıpratmak için kullanma.' }
+    { term: 'Peer Review Sabotajı', cat: 'Psikoloji & Oyun Teorisi', origin: 'Akademi & Mühendislik Etiği', def: 'Kod veya makale inceleme yetkisini yapıcı katkı yerine rakip görülen kişiyi geciktirmek ve yıpratmak için kullanma.' },
+    { term: 'Invidia', cat: 'Felsefe & Sosyoloji', origin: 'Latince (in-videre) • Batı Teolojisi', def: 'Yedi Ölümcül Günahtan biri: Başkasının iyiliğine kem gözle bakmak ve onun nimetini kendi eksikliği gibi görerek kederlenmek.' },
+    { term: 'Muditā', cat: 'Felsefe & Sosyoloji', origin: 'Sanskritçe / Pali • Budizm', def: 'Ortak Sevinç (Sympathetic Joy): Başkasının başarısına ve mutluluğuna hiçbir çıkar gözetmeden saf neşeyle sevinmek; Tefânî ile paralel evrensel panzehir.' },
+    { term: 'Janteloven', cat: 'Felsefe & Sosyoloji', origin: 'İskandinavya • Aksel Sandemose', def: 'Jante Yasası: “Kendini bizden üstün veya özel sanma” kuralıyla bireysel başarının grup içi kıskançlık baskısıyla törpülenmesi.' },
+    { term: 'Deru Kui wa Utareru', cat: 'Felsefe & Sosyoloji', origin: 'Japon Sosyolojisi', def: '“Çıkıntı yapan çivi çakılır”: Grup uyumu adına ortalamayı aşan veya farklılaşan yeteneklerin sistemik olarak bastırılması.' }
   ];
 
   const GLOSSARY_CATS = ['Tümü', 'Risale-i Nur & İslam', 'Felsefe & Sosyoloji', 'Psikoloji & Oyun Teorisi'];
