@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kötülüğün Kökü: Hased — Risale-i Nur ve evrensel düşünce tarihi ışığında hasedin anatomisi, mecra değiştirme simülatörü, topluluk sağlık testi ve çözüm protokolü.">
+  <title>Kötülüğün Kökü: Hased — İnteraktif Analiz ve Topluluk Protokolü</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-amber"></div>
+    <div class="glow glow-emerald"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Kötülüğün Kökü: Hased Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-text">Kötülüğün Kökü: <em>Hased</em></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Menüyü aç veya kapat"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Ana menü">
+        <a href="#simulator" class="nav-link">Simülatör</a>
+        <a href="#test" class="nav-link">Sağlık Testi</a>
+        <a href="#alintilar" class="nav-link">Alıntı Gezgini</a>
+        <a href="#protokol" class="nav-link">Topluluk Protokolü</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-banner-wrap" id="hero-banner-wrap">
+          <img
+            src="../assets/banner-kotulugun-koku.jpg"
+            alt="Kötülüğün Kökü: Hased — Ateşten Tefânîye görsel afiş"
+            class="hero-banner"
+            id="hero-banner-img"
+            loading="eager"
+          >
+          <div class="hero-banner-fallback" id="hero-banner-fallback" aria-hidden="true">
+            <div class="fallback-emblem">
+              <span class="fallback-ring"></span>
+              <span class="fallback-core"></span>
+            </div>
+            <p class="fallback-caption">ATEŞTEN TEFÂNÎYE • KOZMİK KÖKENDEN TOPLUMSAL SELAMETE</p>
+          </div>
+          <div class="hero-banner-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">Kozmik İlk İsyandan Toplumsal Çözüm Manifestosuna</p>
+          <h1 id="hero-title" class="hero-title">Kötülüğün Kökü: <span class="text-gradient-amber">Hased</span></h1>
+          <p class="hero-lead">
+            Hasedi yalnızca bireysel bir zaaf değil; İblis’in isyanından Kabil’in ilk cinayetine ve modern ekip içi çürümeye uzanan yıkıcı bir algoritma olarak tahlil eden, Risale-i Nur ve evrensel düşünce tarihi destekli interaktif rehber.
+          </p>
+
+          <figure class="hero-quote">
+            <blockquote>
+              “Eğer adâvet hasedden gelse o bütün bütün azaptır. Çünkü hased evvela hâsidi ezer, mahveder, yandırır. Mahsud hakkında zararı ya azdır veya yoktur.”
+            </blockquote>
+            <figcaption>
+              <span class="quote-author">Bediüzzaman Said Nursi</span>
+              <span class="quote-sep" aria-hidden="true">•</span>
+              <span class="quote-source">Mektubat, 22. Mektup (1. Mebhas)</span>
+            </figcaption>
+          </figure>
+
+          <div class="hero-actions">
+            <a href="#simulator" class="btn btn-primary">
+              <span>Mecra Değiştirme Simülatörü</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#test" class="btn btn-secondary">
+              <span>8 Soruluk Sağlık Testi</span>
+            </a>
+            <a href="#alintilar" class="btn btn-ghost">
+              <span>Alıntı Gezgini</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-metrics" aria-label="Uygulama modülleri özeti">
+          <div class="metric-item">
+            <span class="metric-value">4</span>
+            <span class="metric-label">Gerçek Hayat Senaryosu</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">8</span>
+            <span class="metric-label">Soruluk Sağlık Analizi</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" id="hero-quote-count">22</span>
+            <span class="metric-label">Evrensel Düşünür Alıntısı</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">5</span>
+            <span class="metric-label">Anayasal Topluluk İlkesi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: HASED VS GIPTA SIMULATOR -->
+    <section class="section" id="simulator" aria-labelledby="simulator-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Bölüm 01 • Duyguyu Söküp Atmak Değil, Yönünü Çevirmek</p>
+          <h2 id="simulator-heading" class="section-title">Hased vs. Gıpta — Mecra Değiştirme Simülatörü</h2>
+          <p class="section-desc">
+            İnsan fıtratındaki kıyaslama ve rekabet damarı kökten yok edilemez; ancak mecrası değiştirilebilir. Aşağıdaki gerçek hayat senaryolarından birini seçerek aynı olay karşısında yıkıcı <strong>Hased Algoritması</strong> ile yapıcı <strong>Gıpta &amp; Tefânî Panzehiri</strong> arasındaki farkı inceleyin.
+          </p>
+        </div>
+
+        <!-- Scenario Tabs -->
+        <div class="scenario-selector" role="tablist" aria-label="Gerçek hayat senaryoları" id="scenario-tabs">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- View Mode Controls -->
+        <div class="sim-controls">
+          <div class="sim-context-pill" id="sim-context-pill">
+            <span class="pill-dot"></span>
+            <span id="sim-context-text">İş ve Kariyer Bağlamı</span>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Görünüm modu">
+            <button type="button" class="toggle-btn is-active" data-view="both" aria-pressed="true">Yan Yana</button>
+            <button type="button" class="toggle-btn" data-view="hased" aria-pressed="false">🔥 Hased</button>
+            <button type="button" class="toggle-btn" data-view="gipta" aria-pressed="false">✨ Gıpta &amp; Tefânî</button>
+          </div>
+        </div>
+
+        <!-- Scenario Prompt Banner -->
+        <div class="scenario-situation" id="scenario-situation">
+          <span class="situation-label">Tetikleyici Durum</span>
+          <p class="situation-text" id="situation-text"></p>
+        </div>
+
+        <!-- Side-by-side Comparison Grid -->
+        <div class="comparison-grid" id="comparison-grid" data-view="both" aria-live="polite">
+          <!-- Hased Card -->
+          <article class="algo-card algo-card--hased" id="card-hased">
+            <header class="algo-card-header">
+              <div class="algo-badge algo-badge--hased">
+                <span aria-hidden="true">🔥</span>
+                <span>Hased Algoritması (Öz-Yıkım)</span>
+              </div>
+              <span class="algo-formula" id="hased-formula">“Onda olmasın, bende olsun”</span>
+            </header>
+
+            <div class="algo-block">
+              <h3>İç Ses &amp; Zihinsel Tepki</h3>
+              <p id="hased-thought" class="algo-quote-inline"></p>
+            </div>
+
+            <div class="algo-block">
+              <h3>Psikolojik ve Toplumsal Tahribat</h3>
+              <p id="hased-damage"></p>
+            </div>
+
+            <div class="algo-block">
+              <h3>Kök Yanılgı</h3>
+              <p id="hased-fallacy"></p>
+            </div>
+
+            <footer class="algo-footer algo-footer--hased">
+              <span class="algo-footer-label">Peşin Ceza (Muaccel Sonuç)</span>
+              <p id="hased-outcome"></p>
+            </footer>
+          </article>
+
+          <!-- Gıpta & Tefânî Card -->
+          <article class="algo-card algo-card--gipta" id="card-gipta">
+            <header class="algo-card-header">
+              <div class="algo-badge algo-badge--gipta">
+                <span aria-hidden="true">✨</span>
+                <span>Gıpta &amp; Tefânî Algoritması (Panzehir)</span>
+              </div>
+              <span class="algo-formula algo-formula--gipta" id="gipta-formula">“Onda var, bana da nasip etsin”</span>
+            </header>
+
+            <div class="algo-block">
+              <h3>Mecrası Değiştirilmiş İç Ses</h3>
+              <p id="gipta-thought" class="algo-quote-inline algo-quote-inline--gipta"></p>
+            </div>
+
+            <div class="algo-block algo-principle-box">
+              <div class="principle-head">
+                <h3>Risale-i Nur &amp; Felsefi İlke</h3>
+                <span class="principle-source" id="gipta-source"></span>
+              </div>
+              <p id="gipta-principle"></p>
+            </div>
+
+            <div class="algo-block">
+              <h3>Pratik Eylem Adımı</h3>
+              <p id="gipta-action"></p>
+            </div>
+
+            <footer class="algo-footer algo-footer--gipta">
+              <span class="algo-footer-label">Toplumsal &amp; Ruhsal Kazanım</span>
+              <p id="gipta-outcome"></p>
+            </footer>
+          </article>
+        </div>
+
+        <div class="sim-footer-bar">
+          <button type="button" class="btn btn-emerald-outline" id="btn-shift-channel">
+            <span aria-hidden="true">✦</span>
+            <span>Bu Senaryoda Mecrayı Değiştir &amp; Not Et</span>
+          </button>
+          <span class="sim-practiced-status" id="sim-practiced-status" aria-live="polite">0 / 4 senaryo incelendi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE SELF-ASSESSMENT & COMMUNITY HEALTH TEST -->
+    <section class="section section-alt" id="test" aria-labelledby="test-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Bölüm 02 • Bireysel Muhasebe ve Ekip İklimi</p>
+          <h2 id="test-heading" class="section-title">Öz-Değerlendirme ve Topluluk Sağlık Testi</h2>
+          <p class="section-desc">
+            Kıyaslama eğilimi, sıfır toplamlı oyun algısı, başkasının başarısını takdir etme ve topluluk güveni eksenlerinde hazırlanmış <strong>8 soruluk</strong> analizi yanıtlayın. Sonuçta mevcut ikliminizi ve size özel çözüm reçetesini görün.
+          </p>
+        </div>
+
+        <div class="assessment-shell">
+          <div class="assessment-topbar">
+            <div class="progress-meta">
+              <span id="quiz-progress-text">0 / 8 soru yanıtlandı</span>
+              <span id="quiz-progress-pct">0%</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="likert-legend" aria-label="Puanlama ölçeği açıklaması">
+              <span><strong>1</strong> Hiç Katılmıyorum</span>
+              <span><strong>2</strong> Nadiren</span>
+              <span><strong>3</strong> Kararsızım</span>
+              <span><strong>4</strong> Çoğunlukla</span>
+              <span><strong>5</strong> Tamamen Katılıyorum</span>
+            </div>
+          </div>
+
+          <form id="health-quiz-form" novalidate>
+            <div class="quiz-questions" id="quiz-questions">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div class="quiz-actions">
+              <p class="quiz-validation-msg" id="quiz-validation-msg" role="alert"></p>
+              <div class="quiz-buttons">
+                <button type="submit" class="btn btn-primary" id="btn-submit-quiz">
+                  <span>Analizi Tamamla ve Reçeteyi Gör</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-reset-quiz">
+                  <span>Yanıtları Temizle</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Dynamic Result Panel -->
+          <div class="quiz-result" id="quiz-result" hidden aria-live="polite">
+            <div class="result-header">
+              <div>
+                <span class="result-badge" id="result-badge"></span>
+                <h3 class="result-title" id="result-title"></h3>
+              </div>
+              <div class="result-score-box">
+                <span class="result-score-num" id="result-score-num">0</span>
+                <span class="result-score-unit">/ 100 Selamet Puanı</span>
+              </div>
+            </div>
+
+            <!-- Visual Gauge Bar -->
+            <div class="gauge-wrap">
+              <div class="gauge-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="result-gauge-bar">
+                <div class="gauge-fill" id="result-gauge-fill" style="width: 0%"></div>
+                <div class="gauge-marker" id="result-gauge-marker" style="left: 0%"></div>
+              </div>
+              <div class="gauge-labels">
+                <span>Hased Riski (0–45)</span>
+                <span>Dikkat Bölgesi (46–74)</span>
+                <span>Tefânî &amp; Selamet (75–100)</span>
+              </div>
+            </div>
+
+            <p class="result-summary" id="result-summary"></p>
+
+            <!-- 4 Dimension Breakdown -->
+            <div class="dimensions-grid" id="dimensions-grid">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Personalized Prescriptions -->
+            <div class="prescriptions-box">
+              <h4 class="prescriptions-title">Size Özel Çözüm Reçetesi</h4>
+              <div class="prescriptions-list" id="prescriptions-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="result-footer-actions">
+              <button type="button" class="btn btn-secondary" id="btn-copy-result">
+                <span>Özet Raporu Kopyala</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-retake-quiz">
+                <span>Testi Yeniden Çöz</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: UNIVERSAL THOUGHT QUOTE EXPLORER -->
+    <section class="section" id="alintilar" aria-labelledby="quotes-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Bölüm 03 • Doğu’dan Batı’ya Ortak Teşhis</p>
+          <h2 id="quotes-heading" class="section-title">Evrensel Düşünce Tarihi Alıntı Gezgini</h2>
+          <p class="section-desc">
+            Risale-i Nur’dan Antik Yunan’a, İslam tasavvufundan modern sosyoloji ve dünya edebiyatına kadar düşünürlerin haset, <em>ressentiment</em> ve toplumsal çürüme üzerine keskin tespitlerini filtreleyin veya anahtar kelimeyle arayın.
+          </p>
+        </div>
+
+        <div class="explorer-toolbar">
+          <div class="category-filters" role="group" aria-label="Kategori filtreleri" id="category-filters">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="search-wrap">
+            <label for="quote-search" class="sr-only">Alıntılarda ara</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="quote-search"
+              class="search-input"
+              placeholder="Yazar, eser veya kavram ara (örn. kader, Nietzsche, ateş, tefânî)..."
+              autocomplete="off"
+            >
+            <button type="button" class="search-clear" id="search-clear" aria-label="Aramayı temizle" hidden>×</button>
+          </div>
+        </div>
+
+        <div class="explorer-meta">
+          <p id="quote-count-text" aria-live="polite">22 alıntı gösteriliyor</p>
+        </div>
+
+        <div class="quotes-grid" id="quotes-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="empty-state" id="quotes-empty" hidden>
+          <p>Aramanızla eşleşen bir alıntı bulunamadı.</p>
+          <button type="button" class="btn btn-secondary" id="btn-reset-filters">Filtreleri Sıfırla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COMMUNITY PROTOCOL SUMMARY CARDS -->
+    <section class="section section-alt" id="protokol" aria-labelledby="protocol-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Bölüm 04 • Ekipler ve Topluluklar İçin Anayasal Çerçeve</p>
+          <h2 id="protocol-heading" class="section-title">Topluluk Protokolü Özet Kartları</h2>
+          <p class="section-desc">
+            Bir toplulukta, ekipte veya organizasyonda haset virüsünü kaynağından kurutmak için beş temel ilke. Kendi ekibinizde uygulamaya karar verdiğiniz ilkeleri işaretleyebilirsiniz.
+          </p>
+        </div>
+
+        <div class="protocol-grid" id="protocol-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Algorithm Reference Matrix -->
+        <div class="matrix-card">
+          <div class="matrix-header">
+            <h3>Hasedin Panzehiri: Özet Çözüm Algoritması</h3>
+            <span class="matrix-tag">4 Kriz Alanı • 4 Mekanizma</span>
+          </div>
+          <div class="table-responsive">
+            <table class="algo-table">
+              <thead>
+                <tr>
+                  <th scope="col">Sorun / Kriz Alanı</th>
+                  <th scope="col">Teşhis</th>
+                  <th scope="col">Çözüm Algoritması</th>
+                  <th scope="col">Kaynak</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Dünyalık Kıskançlığı</strong></td>
+                  <td>Geçici ve zahmetli nimetlere aldanmak</td>
+                  <td><strong>Akıbet ve Fânilik Muhasebesi:</strong> Makam, servet ve şöhretin geçici ve külfetli olduğunu fark etmek.</td>
+                  <td><em>22. Mektup</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Fıtri Haset Damarı</strong></td>
+                  <td>Duyguyu kökten sökme yanılgısı</td>
+                  <td><strong>Mecra Değiştirme (Gıpta):</strong> Duyguyu öldürmek yerine hayırda ve ilimde yarışmaya yöneltmek.</td>
+                  <td><em>9. &amp; 29. Mektup</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Manevi / İlmi Kıskançlık</strong></td>
+                  <td>Başkasını riyakârlıkla suçlamak</td>
+                  <td><strong>Hüsnüzan ve Niyet Okuma Yasağı:</strong> Paylaşıldıkça çoğalan değerlerde rekabet olmayacağını bilmek.</td>
+                  <td><em>22. Mektup</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Topluluk İçi Çatışma</strong></td>
+                  <td>Enaniyet ve sıfır toplamlı oyun algısı</td>
+                  <td><strong>Tefânî ve Şahs-ı Manevi:</strong> Kardeşinin başarısını kendi başarısı gibi görmek (ortak şirket bilinci).</td>
+                  <td><em>21. Lem'a &amp; 21. Söz</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-quote">
+        <p>“Kalbinde haset taşıyan, kendi ateşinde yanar; kalbinde muhabbet, uhuvvet ve gıpta taşıyan, başkasının ışığıyla da aydınlanır.”</p>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">◆</span>
+            <span class="brand-text">Kotulugun-Koku-Hased</span>
+          </div>
+          <p class="footer-note">
+            Sıfır bağımlılıklı, açık kaynak felsefi analiz ve topluluk sağlığı rehberi. Tarayıcıda doğrudan veya GitHub Pages üzerinden çalışır.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Depo Belgeleri</h4>
+          <ul>
+            <li><a href="../README.md">Ana Manifesto (README.md)</a></li>
+            <li><a href="../docs/01-kozmik-ve-tarihsel-kokenler.md">01 — Kozmik ve Tarihsel Kökenler</a></li>
+            <li><a href="../docs/02-risale-i-nur-perspektifi.md">02 — Risale-i Nur Perspektifi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Hızlı Gezinme</h4>
+          <ul>
+            <li><a href="#simulator">Mecra Değiştirme Simülatörü</a></li>
+            <li><a href="#test">8 Soruluk Sağlık Testi</a></li>
+            <li><a href="#alintilar">Evrensel Alıntı Gezgini</a></li>
+            <li><a href="#protokol">Topluluk Protokolü</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Kotulugun-Koku-Hased • Hasedin Anatomisi ve Tefânî Protokolü</span>
+        <a href="#top" class="back-to-top">Yukarı Çık ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
