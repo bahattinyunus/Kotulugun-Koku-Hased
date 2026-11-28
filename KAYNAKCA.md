@@ -37,7 +37,10 @@ Bu kaynakça, **Kötülüğün Kökü: Hased** projesinde ele alınan kavramlar�
 - **Mevlânâ Celâleddîn-i Rûmî — *Mesnevî-i Ma'nevî*:** Kibir, haset ve benlik perdelerini çarpıcı temsillerle aşındırarak merhamet, tevazu ve olgunlaşma ufkunu gösterir.
 - **İbn Hazm — *el-Ahlâk ve's-Siyer* (Ahlâk ve Davranışlar):** Hasedi "kötülüklerin en çirkini" olarak nitelendirip insan psikolojisindeki ve toplumsal ilişkilerdeki yıkıcı etkilerini keskin gözlemlerle analiz eder.
 - **İbn Miskeveyh — *Tehzîbü'l-Ahlâk* (Ahlâkı Olgunlaştırma):** İslam ahlak felsefesi içinde hasedi nefsin temel hastalıklarından biri olarak konumlandırır ve erdem etiği çerçevesinde tedavisini sunar.
+- **Şeyh Sa'dî Şîrâzî — *Gülistan*:** Hasedi sahibini kendi gönül zindanında hapseden bir dert olarak hikmetli temsillerle işler.
+- **İbn Haldûn — *Mukaddime*:** Medeniyetlerin yükselişinde *asabiyet* (dayanışma) bilincinin rolünü ve refah dönemlerinde makam/rekabet kavgasıyla başlayan iç çürümeyi sosyolojik olarak çözümler.
 - **Fuzûlî — *Şikâyetnâme* ve *Dîvân*:** Liyakatsizlik, riyakârlık ve kıskançlık iklimi karşısında samimi sanatçı ve erdemli insanın içsel vakarına dair güçlü bir edebi tanıklık sunar.
+- **Yunus Emre — *Dîvân*:** Gönül aynasını karartan kibir, kin ve hasede karşı muhabbet ve tevazu eksenli Anadolu irfanını dile getirir.
 
 ---
 
@@ -46,6 +49,11 @@ Bu kaynakça, **Kötülüğün Kökü: Hased** projesinde ele alınan kavramlar�
 - **Platon — *Devlet (Politeia)* ve *Philebos*:** Hasedi (*phthonos*) başkasının acısından duyulan haksız haz olarak çözümler ve ruhsal dengenin bozulmasıyla ilişkilendirir.
 - **Aristoteles — *Retorik* (II. Kitap) ve *Nikomakhos'a Etik*:** Yıkıcı haset (*phthonos*) ile kişiyi gelişmeye teşvik eden haklı öykünme/gıpta (*zêlos*) arasındaki klasik felsefi ayrımı kurar.
 - **Seneca — *Ahlak Mektupları (Epistulae Morales)* ve *Mutlu Yaşam Üzerine*:** Stoacı öz-egemenlik perspektifinden sürekli kıyaslama alışkanlığının insanı kendi huzurundan nasıl mahrum bıraktığını gösterir.
+- **Epiktetos — *Enkheiridion* & Marcus Aurelius — *Kendime Düşünceler*:** Başkasının ödediği bedeli ve dışsal statüyü kıyaslamak yerine kendi içsel ahlakına odaklanmayı öğütleyen Stoacı klasikler.
+- **Plutarkhos — *Paralel Yaşamlar (Aristides)* ve *Haset ve Nefret Üzerine*:** Antik Atina'daki *ostrakismos* (sürgün) kurumu üzerinden siyasal hasedin anatomisini belgeler.
+- **Montesquieu — *Kanunların Ruhu* & Immanuel Kant — *Ahlak Metafiziği*:** Başkalarından daha mutlu olma tutkusunun yarattığı illüzyonu ve hasedin insanlık onuruna aykırılığını tahlil eder.
+- **Alexis de Tocqueville — *Amerika'da Demokrasi*:** Eşitlikçi demokratik toplumlarda küçük farkların nasıl keskin haset ve düzleştirme baskısına dönüştüğünü çözümler.
+- **Adam Smith — *Ahlaki Duygular Kuramı* & Thorstein Veblen — *Aylak Sınıfın Teorisi*:** İktisadi davranışta statü kıyaslaması ve *gösterişçi tüketim* (*conspicuous consumption*) mekanizmasını ortaya koyar.
 - **Francis Bacon — *"Of Envy"* (Haset Üzerine — *Denemeler / Essays*):** Hasedin "tatil bilmeyen tek tutku" olduğunu vurgulayarak toplumsal ve siyasal hayattaki görünmez dinamiklerini çözümler.
 - **Baruch Spinoza — *Etika (Ethica)* (III. ve IV. Bölümler):** Hasedi (*invidia*) başkasının mutluluğundan keder, mutsuzluğundan sevinç duyma duygulanımı olarak geometrik yöntemle tanımlar.
 - **Arthur Schopenhauer — *Parerga ve Paralipomena* & *Yaşam Bilgeliği Üzerine Aforizmalar*:** Hasedin insan doğasındaki derin köklerini ve kibirle kurduğu karanlık ittifakı keskin bir dille ifşa eder.
@@ -73,3 +81,13 @@ Bu kaynakça, **Kötülüğün Kökü: Hased** projesinde ele alınan kavramlar�
 - **Fyodor Dostoyevski — *Yeraltından Notlar* & *Karamazov Kardeşler*:** Yeraltı insanının hıncı, kıyaslama işkencesi ve içsel bölünmesi üzerinden modern bireyin haset cehennemini derinlemesine resmeder.
 - **Honoré de Balzac — *Kuzen Bette (La Cousine Bette)*:** Aile ve toplum içindeki bastırılmış kıskançlığın yıllar içinde planlı bir yıkıma nasıl dönüştüğünü gerçekçi bir psikolojik derinlikle anlatır.
 - **François de La Rochefoucauld — *Özdeyişler (Maximes)*:** Kısa ve çarpıcı aforizmalarla hasedin gurur, ikiyüzlülük ve insan doğasındaki gizli kibirle ilişkisini veciz biçimde özetler.
+- **Dante Alighieri — *İlahi Komedya (Araf, XIII. Kanto)*:** Hasetçilerin gözlerinin demir tellerle dikili olduğu sembolik tasvirle başkasının nimetine kem gözle bakmanın ruhsal körlüğünü işler.
+- **Johann Wolfgang von Goethe, Lev Tolstoy & Oscar Wilde:** Takdir, sevgi ve başkasının başarısına içtenlikle sevinebilme üzerine klasik edebi tanıklıklar.
+
+---
+
+## 7. Türk Düşünce ve Edebiyatı
+
+- **Mehmed Âkif Ersoy — *Safahat*:** Toplulukları ve milletleri içeriden yıkan *tefrika*, enaniyet ve çekememezliğe karşı birlik ve uhuvvet çağrısı.
+- **Cemil Meriç — *Bu Ülke* & *Jurnal*:** Fikir ve kültür dünyasında başkasının ışığına tahammülsüzlüğün (*cücelerin devlere hıncı*) doğurduğu entelektüel kuraklığı tahlil eder.
+- **Nurettin Topçu — *Ahlâk Nizamı*:** Bireysel enaniyeti aşarak ortak hakikat ve başkası için sorumluluk ahlâkını temellendirir.

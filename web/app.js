@@ -635,17 +635,235 @@
       work: 'Yeraltından Notlar',
       text: 'Sürekli başkalarıyla kıyaslanarak kendi köşesinde bilenmiş bir benlik, en sonunda başkasının başarısını kendi varlığına yöneltilmiş kişisel bir hakaret gibi görmeye başlar.',
       tags: ['yeraltı', 'kıyas', 'hınç']
+    },
+    {
+      id: 'vh-1',
+      category: 'Vahiy & Hadis',
+      author: 'Kur’an-ı Kerim',
+      work: 'Nisâ Suresi, 32',
+      text: 'Allah’ın kiminizi kiminize üstün kıldığı şeyleri (haset ederek) temenni etmeyin... Allah’tan O’nun lütfunu isteyin.',
+      tags: ['vahiy', 'lütuf', 'gıpta']
+    },
+    {
+      id: 'vh-2',
+      category: 'Vahiy & Hadis',
+      author: 'Kur’an-ı Kerim',
+      work: 'Yusuf Suresi, 92',
+      text: 'Bugün size hiçbir kınama yoktur (Lâ tesrîbe aleykümü’l-yevm). Allah sizi bağışlasın. O, merhametlilerin en merhametlisidir.',
+      tags: ['Hz. Yusuf', 'af', 'kardeşlik']
+    },
+    {
+      id: 'vh-3',
+      category: 'Vahiy & Hadis',
+      author: 'Hz. Muhammed (s.a.v.)',
+      work: 'Ebû Dâvûd, Edeb, 44; İbn Mâce, Zühd, 22',
+      text: 'Hasetten sakının! Çünkü ateşin odunu yiyip bitirdiği gibi, haset de iyilikleri yer bitirir.',
+      tags: ['hadis', 'ateş', 'öz-yıkım']
+    },
+    {
+      id: 'vh-4',
+      category: 'Vahiy & Hadis',
+      author: 'Hz. Muhammed (s.a.v.)',
+      work: 'Buhârî, İlim, 15; Müslim, Müsâfirîn, 268',
+      text: 'Ancak iki kişiye gıpta edilir: Allah’ın kendisine mal verip de onu hak yolunda harcayan kimse ve Allah’ın kendisine hikmet (ilim) verip de onunla hükmeden ve başkalarına öğreten kimse.',
+      tags: ['hadis', 'gıpta', 'ilim']
+    },
+    {
+      id: 'vh-5',
+      category: 'Vahiy & Hadis',
+      author: 'Hz. Muhammed (s.a.v.)',
+      work: 'Buhârî, Edeb, 57; Müslim, Birr, 23',
+      text: 'Birbirinize buğzetmeyin, birbirinize haset etmeyin, birbirinize sırt çevirmeyin; ey Allah’ın kulları, kardeş olun!',
+      tags: ['hadis', 'uhuvvet', 'kardeşlik']
+    },
+    {
+      id: 'rn-8',
+      category: 'Risale-i Nur',
+      author: 'Bediüzzaman Said Nursi',
+      work: 'Lem’alar — 21. Lem’a (4. Düstur: Tefânî)',
+      text: 'Kardeşlerinizin meziyetlerini şahıslarınızda ve faziletlerini kendinizde tasavvur edip, onların şerefleriyle şâkirâne iftihar etmektir. Kardeşler arasında buna “tefânî” denilir.',
+      tags: ['tefânî', 'ihlas', 'uhuvvet']
+    },
+    {
+      id: 'rn-9',
+      category: 'Risale-i Nur',
+      author: 'Bediüzzaman Said Nursi',
+      work: 'Lem’alar — 28. Lem’a, 22. Nükte',
+      text: 'Haset ve kıskançlıkta öyle bir muaccel (peşin) ceza var ki, o hased, hased edeni yakar.',
+      tags: ['muaccel ceza', 'ateş', 'öz-yıkım']
+    },
+    {
+      id: 'isl-6',
+      category: 'İslam Düşüncesi',
+      author: 'Hz. Ali (r.a.)',
+      work: 'Nehcü’l-Belâğa Geleneği',
+      text: 'Hasetçinin sağlığına şaşılır! Haset, sahibini öldürmeden bırakmayan bir derttir; haset edenin huzuru, kibirlinin dostu olmaz.',
+      tags: ['huzur', 'kibir', 'öz-yıkım']
+    },
+    {
+      id: 'isl-7',
+      category: 'İslam Düşüncesi',
+      author: 'Hasan-ı Basrî',
+      work: 'Klasik Zühd ve Hikmet Geleneği',
+      text: 'Hasetçiden daha çok mazluma benzeyen bir zalim görmedim: Sürekli nefes darlığı, bitmeyen keder ve kalbinde sönmeyen bir hüzün taşır.',
+      tags: ['keder', 'zalim', 'kalp']
+    },
+    {
+      id: 'isl-8',
+      category: 'İslam Düşüncesi',
+      author: 'Şeyh Sa’dî Şîrâzî',
+      work: 'Gülistan',
+      text: 'Hasetçiye acı! Çünkü o zaten kendi gönlünün zindanında mahpustur; senin iyiliğin arttıkça onun zinciri ağırlaşır.',
+      tags: ['zindan', 'merhamet', 'tasavvuf']
+    },
+    {
+      id: 'isl-9',
+      category: 'İslam Düşüncesi',
+      author: 'İbn Haldûn',
+      work: 'Mukaddime',
+      text: 'Refah ve makam kavgası başladığında ortak dayanışma (asabiyet) çözülür; birbirine omuz verenler, birbirinin önünü kesen rakiplere dönüşür.',
+      tags: ['asabiyet', 'medeniyet', 'sosyoloji']
+    },
+    {
+      id: 'ant-5',
+      category: 'Antik Yunan & Roma',
+      author: 'Demokritos',
+      work: 'Fragmanlar',
+      text: 'Hasetçi, düşmanına değil, kendi kendine en büyük kötülüğü eder.',
+      tags: ['öz-yıkım', 'antik felsefe']
+    },
+    {
+      id: 'ant-6',
+      category: 'Antik Yunan & Roma',
+      author: 'Epiktetos',
+      work: 'Enkheiridion (El Kitabı)',
+      text: 'Bir başkasının senden daha çok itibar görmesine veya zengin olmasına üzülme; çünkü o bunları kendi ödediği bedelle aldı. Sen o bedeli ödemediysen neden aynı sonucu bekliyorsun?',
+      tags: ['stoacılık', 'bedel', 'huzur']
+    },
+    {
+      id: 'ant-7',
+      category: 'Antik Yunan & Roma',
+      author: 'Marcus Aurelius',
+      work: 'Kendime Düşünceler',
+      text: 'Başkalarının ruhunda ne olup bittiğini gözetlemekle kimse mutlu olmamıştır; ama kendi aklının ve kalbinin hareketlerini dikkatle izleyen kişi huzura kavuşur.',
+      tags: ['stoacılık', 'öz-muhasebe', 'huzur']
+    },
+    {
+      id: 'ant-8',
+      category: 'Antik Yunan & Roma',
+      author: 'Plutarkhos',
+      work: 'Haset ve Nefret Üzerine',
+      text: 'Nefret edilen kişiye acıdığımızda nefret diner; fakat haset, karşısındaki kişi yükseldikçe daha da şiddetlenir.',
+      tags: ['nefret', 'üstünlük', 'psikoloji']
+    },
+    {
+      id: 'ant-9',
+      category: 'Antik Yunan & Roma',
+      author: 'Konfüçyüs',
+      work: 'Konuşmalar (Analektler)',
+      text: 'Erdemli insan başkasının iyiliğini tamamlar, kötülüğünü değil; küçük insan ise bunun tam tersini yapar.',
+      tags: ['erdem', 'dayanışma', 'doğu bilgeliği']
+    },
+    {
+      id: 'mod-10',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Montesquieu',
+      work: 'Kanunların Ruhu',
+      text: 'Eğer yalnızca mutlu olmak isteseydik bu kolay olurdu; fakat biz başkalarından daha mutlu olmak istiyoruz ve bu neredeyse imkânsızdır, çünkü başkalarını olduklarından daha mutlu sanırız.',
+      tags: ['kıyas', 'vitrin yanılgısı', 'mutluluk']
+    },
+    {
+      id: 'mod-11',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Immanuel Kant',
+      work: 'Ahlak Metafiziği',
+      text: 'Haset, başkasının iyiliğini kendi değerimizin küçülmesi gibi görme eğilimidir; insanlık onuruna ve kardeşlik ödevine doğrudan aykırı karanlık bir tutkudur.',
+      tags: ['ahlak', 'onur', 'sıfır toplam']
+    },
+    {
+      id: 'mod-12',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Alexis de Tocqueville',
+      work: 'Amerika’da Demokrasi',
+      text: 'Eşitsizlikler azaldıkça, geriye kalan en küçük eşitsizlik bile insan ruhuna eskisinden daha ağır gelir; demokratik çağlarda özgürlüğün en sinsi düşmanı haset kaynaklı düzleştirme arzusudur.',
+      tags: ['demokrasi', 'siyaset', 'eşitleme']
+    },
+    {
+      id: 'mod-13',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Adam Smith',
+      work: 'Ahlaki Duygular Kuramı',
+      text: 'İnsanların servet ve makam peşinde koşmasının büyük kısmı gerçek ihtiyaçtan değil, başkalarının gözünde beğenilme ve kıyaslanma tutkusundan kaynaklanır.',
+      tags: ['iktisat', 'statü', 'kıyas']
+    },
+    {
+      id: 'mod-14',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Thorstein Veblen',
+      work: 'Aylak Sınıfın Teorisi',
+      text: 'Gösterişçi tüketimin motoru ihtiyaç değil, kıskançlık uyandıran kıyaslamadır (invidious comparison).',
+      tags: ['iktisat', 'tüketim', 'kıyas']
+    },
+    {
+      id: 'edb-5',
+      category: 'Dünya Edebiyatı',
+      author: 'Johann Wolfgang von Goethe',
+      work: 'Özdeyişler ve Düşünceler',
+      text: 'Başkasının büyük üstünlüğü karşısında tek bir kurtuluş yolu vardır: Sevgi ve takdir.',
+      tags: ['takdir', 'sevgi', 'çare']
+    },
+    {
+      id: 'edb-6',
+      category: 'Dünya Edebiyatı',
+      author: 'Lev Tolstoy',
+      work: 'Günlükler & Ahlak Yazıları',
+      text: 'Başkasının iyiliğine sevinmeyi öğrenen insan, dünyanın bütün hazinelerine ortak olmuş gibidir.',
+      tags: ['tefânî', 'ortak kazanç', 'mutluluk']
+    },
+    {
+      id: 'edb-7',
+      category: 'Dünya Edebiyatı',
+      author: 'Oscar Wilde',
+      work: 'Denemeler & Aforizmalar',
+      text: 'Herkes bir dostunun acısına ortak olabilir; ama bir dostunun başarısına içtenlikle sevinebilmek gerçekten asil bir karakter gerektirir.',
+      tags: ['dostluk', 'takdir', 'karakter']
+    },
+    {
+      id: 'tr-1',
+      category: 'Türk Düşünce & Edebiyatı',
+      author: 'Mehmed Âkif Ersoy',
+      work: 'Safahat',
+      text: 'Girmeden tefrika bir millete düşman giremez; toplu vurdukça yürekler, onu top sindiremez.',
+      tags: ['birlik', 'tefrika', 'topluluk']
+    },
+    {
+      id: 'tr-2',
+      category: 'Türk Düşünce & Edebiyatı',
+      author: 'Cemil Meriç',
+      work: 'Bu Ülke & Jurnal Geleneği',
+      text: 'Haset, cücelerin devlere duyduğu gizli hayranlığın kine dönüşmüş hâlidir; fikir dünyamızı kurutan en büyük afet, başkasının ışığına tahammülsüzlüktür.',
+      tags: ['tefekkür', 'hayranlık', 'tahammülsüzlük']
+    },
+    {
+      id: 'tr-3',
+      category: 'Türk Düşünce & Edebiyatı',
+      author: 'Nurettin Topçu',
+      work: 'Ahlâk Nizamı',
+      text: 'Hakiki ahlâk, benliği büyütmek değil, başkasının iyiliğinde ve ortak hakikatte kendi dar benliğini aşabilmektir.',
+      tags: ['ahlak', 'tefânî', 'enaniyet']
     }
   ];
 
   const QUOTE_CATEGORIES = [
     'Tümü',
     'Favorilerim',
+    'Vahiy & Hadis',
     'Risale-i Nur',
     'İslam Düşüncesi',
     'Antik Yunan & Roma',
     'Modern Felsefe & Sosyoloji',
-    'Dünya Edebiyatı'
+    'Dünya Edebiyatı',
+    'Türk Düşünce & Edebiyatı'
   ];
 
   /* ========================================================================
