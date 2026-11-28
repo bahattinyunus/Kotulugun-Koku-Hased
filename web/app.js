@@ -192,6 +192,68 @@
         outcome:
           'Ekip içinde yüksek güven ve saygınlık inşa edilir; birlikte öğrenme hızı ve ürün kalitesi katlanarak artar.'
       }
+    },
+    {
+      id: 'yapay_zeka',
+      num: 'Senaryo 07',
+      shortTitle: 'Yapay zekâ araçlarıyla biri çok hızlı üretiyor',
+      context: 'Dijital Çağ & Yapay Zekâ • Liyakat ve Anlam',
+      situation:
+        'Aynı alanda çalıştığın bir kişi, yeni yapay zekâ araçlarını ustalıkla kullanarak senin haftalarca uğraştığın çıktıları saatler içinde üretiyor ve büyük övgü alıyor.',
+      hased: {
+        formula: '“O gerçek emek değil, makineye yaptırıyor”',
+        thought:
+          '“Ben yıllarca dirsek çürüttüm, o iki komutla öne geçiyor. Bu tamamen yüzeysel ve sahte bir başarı; yakında ne kadar boş olduğu ortaya çıkar.”',
+        damage:
+          'Semmelweis Refleksi devreye girer: Yeni yöntemi öğrenmek yerine küçümseyerek kendini çağın dışında bırakırsın ve içten içe öfke biriktirirsin.',
+        fallacy:
+          'Aracı amaçla karıştırmak; kendi ustalığını geliştirme fırsatı yerine başkasının hızını küçümsemeye odaklanmak.',
+        outcome:
+          'Hem üretkenlik trenini kaçırırsın hem de değişime direnen, hınç dolu (ressentiment) bir tutum içinde yalnızlaşırsın.'
+      },
+      gipta: {
+        formula: '“Yeni aracı nasıl kullandığını öğrenip kendi derinliğimle birleştireyim”',
+        thought:
+          '“Teknoloji hız kazandırır ama derinlik, niyet ve ahlaki muhakeme hâlâ insana aittir. Onun hızını kıskanmak yerine iş akışını inceleyip kendi tecrübemle sentezleyebilirim.”',
+        source: 'Semmelweis Refleksi Panzehiri & 29. Mektup',
+        principle:
+          'Mecra değiştirmek, yeni çağın araçlarını inkâr etmek değil; gıpta ile öğrenip hakikat ve fayda üretiminin hizmetine koşmaktır.',
+        action:
+          'Kişiyi hızı için tebrik et ve “Kullandığın iş akışından bir örneği paylaşabilir misin?” diye sorarak rekabeti ortak öğrenmeye çevir.',
+        outcome:
+          'Hem teknik yetkinliğin artar hem de değişen dünyada kalp selametinle birlikte öncü konumunu korursun.'
+      }
+    },
+    {
+      id: 'aile_kismet',
+      num: 'Senaryo 08',
+      shortTitle: 'Ailede veya yakın çevrede yaşam yolu kıyaslanıyor',
+      context: 'Aile & Sosyal Çevre • Kısmet ve Rıza',
+      situation:
+        'Aile meclisinde veya yakın arkadaş grubunda başka birinin evliliği, çocuklarının başarısı veya hayat düzeni sürekli övülüyor; ister istemez kendi hayatınla kıyaslama başlıyor.',
+      hased: {
+        formula: '“Benim ne eksiğim var da hayatım böyle?”',
+        thought:
+          '“Sürekli onun hayatı örnek gösteriliyor. Zaten her şey onun istediği gibi gidiyor, bana gelince hep imtihan çıkıyor.”',
+        damage:
+          'Aile içi sıcaklık yerini gizli kırgınlıklara bırakır; elindeki mevcut nimetlerin ve kendi benzersiz yolculuğunun değeri gözden kaybolur.',
+        fallacy:
+          'Herkesin aynı takvim ve aynı imtihan çizgisinde yürümesi gerektiğini sanmak; kaderin şahsa özel hikmetini unutmak.',
+        outcome:
+          'Şükür kapısı kapanır, yakınların sevincine ortak olma erdemi (tefânî) yerini soğuk bir uzaklaşmaya bırakır.'
+      },
+      gipta: {
+        formula: '“Herkesin imtihanı ve kısmeti kendine özeldir; Allah bereketini artırsın”',
+        thought:
+          '“Dışarıdan kusursuz görünen her hayatın kendi gizli yükü vardır. Onların sevinci benim nasibimi azaltmaz; kendi yolculuğumdaki hikmete odaklanayım.”',
+        source: '22. Mektup & Mesnevî-i Nuriye',
+        principle:
+          '“Kısmetine razı ol ki rahat edesin.” İki insanın ömür takvimi ve imtihan soruları aynı değildir; başkasının nimetine dua etmek, kendi kalbine ferahlık çağırır.',
+        action:
+          'O ortamda övülen kişi için içtenlikle “Maşallah, Allah daim etsin” de ve akşam kendi hayatındaki 3 özel lütfu şükürle hatırla.',
+        outcome:
+          'Aile ve dostluk bağları kıyasın zehrinden korunur; kendi hayat yolculuğuna huzur ve güvenle devam edersin.'
+      }
     }
   ];
 
@@ -2061,6 +2123,29 @@
       renderCategoryFilters();
       renderQuotes();
     });
+
+    const exportFavBtn = document.getElementById('btn-export-fav-quotes');
+    if (exportFavBtn) {
+      exportFavBtn.addEventListener('click', () => {
+        const favs = QUOTES.filter((q) => state.favoriteQuotes.has(q.id));
+        if (!favs.length) {
+          showToast('Henüz favori alıntı seçmediniz. Kartlardaki ★ simgesine tıklayın.');
+          return;
+        }
+        const md = [
+          '# Favori Tefekkür ve Alıntı Seçkim',
+          '',
+          `> Toplam ${favs.length} alıntı • Kötülüğün Kökü: Hased`,
+          '',
+          ...favs.map(
+            (q, i) =>
+              `### ${i + 1}. ${q.author} — *${q.work}*\n> "${q.text}"\n\n*Kategori:* ${q.category}\n`
+          )
+        ].join('\n');
+        downloadMarkdown('FAVORI-ALINTILARIM.md', md);
+        showToast(`${favs.length} favori alıntı Markdown (.md) olarak indirildi.`);
+      });
+    }
   }
 
   /* ========================================================================
@@ -2406,7 +2491,11 @@
     { term: 'Vitrin Asimetrisi', cat: 'Psikoloji & Oyun Teorisi', origin: 'Leon Festinger • Dijital Psikoloji', def: 'Kişinin kendi sahne arkasını (hatalar, yorgunluk) başkalarının yalnızca seçilmiş vitriniyle (ödül, terfi) kıyaslama yanılgısı.' },
     { term: 'Sıfır Toplamlı Oyun', cat: 'Psikoloji & Oyun Teorisi', origin: 'Oyun Teorisi (ΔA + ΔB = 0)', def: 'Bir oyuncunun kazancının diğerinin kaybına eşit olduğu sabit pasta varsayımı (“bir tek ekmeğe çok mide”).' },
     { term: 'Yengeç Sepeti Sendromu', cat: 'Psikoloji & Oyun Teorisi', origin: 'Sosyoloji & Oyun Teorisi', def: 'Kovadan çıkmaya çalışan her yengecin alttakilerce aşağı çekilmesi; “ben çıkamıyorsam sen de çıkma” zihniyeti.' },
-    { term: 'Pozitif Toplamlı Oyun', cat: 'Psikoloji & Oyun Teorisi', origin: 'Robert Axelrod (ΔA + ΔB > 0)', def: 'Güven, açık bilgi paylaşımı ve iş birliği sayesinde toplam değerin katlanarak büyüdüğü ve tüm tarafların kazandığı stratejik denge.' }
+    { term: 'Pozitif Toplamlı Oyun', cat: 'Psikoloji & Oyun Teorisi', origin: 'Robert Axelrod (ΔA + ΔB > 0)', def: 'Güven, açık bilgi paylaşımı ve iş birliği sayesinde toplam değerin katlanarak büyüdüğü ve tüm tarafların kazandığı stratejik denge.' },
+    { term: 'Asabiyet', cat: 'Felsefe & Sosyoloji', origin: 'İbn Haldûn (Mukaddime)', def: 'Bir topluluğu ayakta tutan dayanışma ve ortak ruh bağı. Lüks, enaniyet ve iç haset arttığında asabiyet çözülür ve medeniyet çöker.' },
+    { term: 'Ostrakismos', cat: 'Felsefe & Sosyoloji', origin: 'Antik Atina Demokrasisi', def: 'Kıskançlık ve aşırı yükselenlerden duyulan korku nedeniyle başarılı yurttaşların oy birliğiyle 10 yıl şehirden sürgün edilmesi pratiği.' },
+    { term: 'Semmelweis Refleksi', cat: 'Psikoloji & Oyun Teorisi', origin: 'Bilim Sosyolojisi', def: 'Yerleşik statükoyu ve egoyu tehdit eden yeni bir gerçeğin veya yöntemin, kanıtlarına rağmen refleksif olarak reddedilmesi ve alaya alınması.' },
+    { term: 'Salieri Sendromu', cat: 'Felsefe & Sosyoloji', origin: 'Puşkin • Shaffer (Amadeus)', def: 'Orta veya iyi düzeydeki bir yeteneğin, kendisinden çok daha parlak bir dehayı (Mozart) görüp takdir edemeyerek kendini yıkıcı bir kıskançlığa hapsetmesi.' }
   ];
 
   const GLOSSARY_CATS = ['Tümü', 'Risale-i Nur & İslam', 'Felsefe & Sosyoloji', 'Psikoloji & Oyun Teorisi'];
