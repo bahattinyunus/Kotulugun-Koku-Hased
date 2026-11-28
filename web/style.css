@@ -2951,3 +2951,41 @@ input {
     padding: 20px 0 !important;
   }
 }
+
+
+/* ========================================================================
+   V5 — HASED MASK DECODER
+   ======================================================================== */
+.mask-decoder-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mask-panel {
+  background: var(--bg-card, rgba(20, 24, 34, 0.85));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mask-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mask-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .mask-grid {
+    grid-template-columns: 1fr;
+  }
+}

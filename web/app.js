@@ -913,6 +913,118 @@
       work: 'Ahlâk Nizamı',
       text: 'Hakiki ahlâk, benliği büyütmek değil, başkasının iyiliğinde ve ortak hakikatte kendi dar benliğini aşabilmektir.',
       tags: ['ahlak', 'tefânî', 'enaniyet']
+    },
+    {
+      id: 'v-10',
+      category: 'Vahiy & Hadis',
+      author: 'Kur’ân-ı Kerîm',
+      work: 'Haşr Suresi, 59/10',
+      text: 'Rabbimiz! Bizi ve bizden önce iman etmiş kardeşlerimizi bağışla; kalplerimizde iman edenlere karşı hiçbir kin ve haset (gıll) bırakma!',
+      tags: ['dua', 'uhuvvet', 'kalp selameti']
+    },
+    {
+      id: 'v-11',
+      category: 'Vahiy & Hadis',
+      author: 'Hz. Muhammed (s.a.v.)',
+      work: 'Tirmizî, Sıfatü’l-Kıyâme 56',
+      text: 'Ümmetime önceki ümmetlerin hastalığı sirayet etti: Haset ve buğz. İşte bu (kardeşliği ve dini) kazıyan usturadır.',
+      tags: ['hadis', 'topluluk', 'ustura']
+    },
+    {
+      id: 'is-10',
+      category: 'İslam Düşüncesi',
+      author: 'Elmalılı Hamdi Yazır',
+      work: 'Hak Dini Kur’ân Dili (Felak Tefsiri)',
+      text: 'Hasetçinin şerri, hasedi içinde gizli kaldığı sürece değil; "izâ hased" — yani hasedi harekete geçirip gıybet, nazar ve sabotaja dönüştürdüğü anda toplumu yakar.',
+      tags: ['tefsir', 'eylem', 'felak']
+    },
+    {
+      id: 'is-11',
+      category: 'İslam Düşüncesi',
+      author: 'Hâris el-Muhâsibî',
+      work: 'er-Riâye li-Hukûkillâh',
+      text: 'Nefis, hasedi çoğu zaman "hakikati ve adaleti savunma" maskesiyle örter. Ölçün şu olsun: Aynı hatayı sevdiğin bir yakının yapsaydı da aynı sevinçle mi konuşurdun?',
+      tags: ['muhasebe', 'maske', 'ihlas']
+    },
+    {
+      id: 'is-12',
+      category: 'İslam Düşüncesi',
+      author: 'İmâm-ı Rabbânî',
+      work: 'Mektûbât-ı Rabbânî',
+      text: 'Bütün kalp hastalıklarının başı enaniyettir; enaniyet kırılmadıkça haset bitmez. Kul kendi aczini bildiği ölçüde kardeşinin kemâliyle sevinir.',
+      tags: ['enaniyet', 'tevazu', 'kemal']
+    },
+    {
+      id: 'is-13',
+      category: 'İslam Düşüncesi',
+      author: 'Şeyh Sadi Şîrâzî',
+      work: 'Gülistan',
+      text: 'Hasetçi, başkasının nimetine öfkelenerek kendi ömrünü kısaltır; oysa güneşin ışığı, kör olanın itirazıyla sönmez.',
+      tags: ['hikmet', 'öz-yıkım', 'ışık']
+    },
+    {
+      id: 'mf-13',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Baruch Spinoza',
+      work: 'Etika (Bölüm III)',
+      text: 'Haset, başkasının mutluluğundan keder ve başkasının felaketinden sevinç duymamıza yol açan bizzat nefrettir.',
+      tags: ['felsefe', 'duygu', 'nefret']
+    },
+    {
+      id: 'mf-14',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Arthur Schopenhauer',
+      work: 'Parerga ve Paralipomena',
+      text: 'İnsanlar arasında hiçbir kusur haset kadar derin ve gizli değildir; üstünlüğe katlanamamak vasatlığın en sadık bekçisidir.',
+      tags: ['vasatlık', 'üstünlük', 'gizli']
+    },
+    {
+      id: 'mf-15',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Bertrand Russell',
+      work: 'Mutlu Olma Sanatı',
+      text: 'Kıskançlık, mutsuzluğun en güçlü kaynaklarından biridir; elindekinin tadını çıkarmak yerine sürekli başkasının sahip olduklarına bakmaktan doğar.',
+      tags: ['mutluluk', 'kıyas', 'kanaat']
+    },
+    {
+      id: 'mf-16',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Adam Smith',
+      work: 'Ahlaki Duygular Kuramı',
+      text: 'Adaletli öykünme kişiyi erdemle yükselmeye iterken, haset başkasının ışığını söndürerek eşitlik arar.',
+      tags: ['öykünme', 'adalet', 'şıklık']
+    },
+    {
+      id: 'mf-17',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Byung-Chul Han',
+      work: 'Yorgunluk Toplumu & Şeffaflık Toplumu',
+      text: 'Dijital vitrin çağı herkesi kendi kendinin rakibine ve sürekli başkasının başarısını izleyen yorgun bir kıyas öznesine dönüştürür.',
+      tags: ['dijital çağ', 'vitrin', 'kıyas']
+    },
+    {
+      id: 'mf-18',
+      category: 'Modern Felsefe & Sosyoloji',
+      author: 'Amy Edmondson',
+      work: 'Korkusuz Organizasyon',
+      text: 'Bir ekipte başkasının hatasından gizli haz duyulduğu yerde psikolojik güvenlik çöker; öğrenme ancak hüsnüzan ve güvenle yeşerir.',
+      tags: ['psikolojik güvenlik', 'ekip', 'öğrenme']
+    },
+    {
+      id: 'de-11',
+      category: 'Dünya Edebiyatı',
+      author: 'Fyodor Dostoyevski',
+      work: 'Yeraltından Notlar',
+      text: 'Kibirle beslenen gizli haset, insanı kendi yeraltına hapseder; orada başkalarının başarısına diş bilerken kendi ruhunu kemirir.',
+      tags: ['edebiyat', 'kibir', 'yeraltı']
+    },
+    {
+      id: 'de-12',
+      category: 'Dünya Edebiyatı',
+      author: 'Lev Tolstoy',
+      work: 'Anna Karenina & İtiraflarım',
+      text: 'Kıyaslama başladığı an sevgi biter; insan ancak kendi yolunu başkasınınkiyle ölçmeyi bıraktığında iç huzura erer.',
+      tags: ['sevgi', 'huzur', 'kıyas']
     }
   ];
 
@@ -2495,7 +2607,13 @@
     { term: 'Asabiyet', cat: 'Felsefe & Sosyoloji', origin: 'İbn Haldûn (Mukaddime)', def: 'Bir topluluğu ayakta tutan dayanışma ve ortak ruh bağı. Lüks, enaniyet ve iç haset arttığında asabiyet çözülür ve medeniyet çöker.' },
     { term: 'Ostrakismos', cat: 'Felsefe & Sosyoloji', origin: 'Antik Atina Demokrasisi', def: 'Kıskançlık ve aşırı yükselenlerden duyulan korku nedeniyle başarılı yurttaşların oy birliğiyle 10 yıl şehirden sürgün edilmesi pratiği.' },
     { term: 'Semmelweis Refleksi', cat: 'Psikoloji & Oyun Teorisi', origin: 'Bilim Sosyolojisi', def: 'Yerleşik statükoyu ve egoyu tehdit eden yeni bir gerçeğin veya yöntemin, kanıtlarına rağmen refleksif olarak reddedilmesi ve alaya alınması.' },
-    { term: 'Salieri Sendromu', cat: 'Felsefe & Sosyoloji', origin: 'Puşkin • Shaffer (Amadeus)', def: 'Orta veya iyi düzeydeki bir yeteneğin, kendisinden çok daha parlak bir dehayı (Mozart) görüp takdir edemeyerek kendini yıkıcı bir kıskançlığa hapsetmesi.' }
+    { term: 'Salieri Sendromu', cat: 'Felsefe & Sosyoloji', origin: 'Puşkin • Shaffer (Amadeus)', def: 'Orta veya iyi düzeydeki bir yeteneğin, kendisinden çok daha parlak bir dehayı (Mozart) görüp takdir edemeyerek kendini yıkıcı bir kıskançlığa hapsetmesi.' },
+    { term: 'Îsâr', cat: 'Risale-i Nur & İslam', origin: 'Haşr 59/9 • İslam Ahlâkı', def: 'Kendi ihtiyacı olsa bile kardeşini ve onun faydasını öz nefsine tercih etme; hasedin en yüksek karşı kutbu.' },
+    { term: 'Gıll u Gış', cat: 'Risale-i Nur & İslam', origin: 'Haşr 59/10 • Kalp Ahlâkı', def: 'Kalpte başkalarına karşı biriken gizli kin, bulanıklık, çekememezlik ve samimiyetsizlik tortusu.' },
+    { term: 'İzâ Hased', cat: 'Risale-i Nur & İslam', origin: 'Felak 113/5 • Tefsir', def: 'Kalpten geçen geçici dürtünün ötesinde, hasedin söz, gıybet, nazar ve sabotajla fiilî şerre dönüştüğü kritik eşik.' },
+    { term: 'Kalb-i Selîm', cat: 'Risale-i Nur & İslam', origin: 'Şuarâ 26/89 • Tasavvuf', def: 'Enaniyet, kin ve haset zehrinden arınmış; başkasının iyiliğiyle huzur bulabilen duru kalp.' },
+    { term: 'Tall Poppy Syndrome', cat: 'Felsefe & Sosyoloji', origin: 'Sosyoloji & Grup Psikolojisi', def: 'Uzun Gelincik Sendromu: Bir grupta ortalamanın üzerine çıkan başarılı bireyin, grup içi kıskançlık baskısıyla aşağı çekilmesi.' },
+    { term: 'Peer Review Sabotajı', cat: 'Psikoloji & Oyun Teorisi', origin: 'Akademi & Mühendislik Etiği', def: 'Kod veya makale inceleme yetkisini yapıcı katkı yerine rakip görülen kişiyi geciktirmek ve yıpratmak için kullanma.' }
   ];
 
   const GLOSSARY_CATS = ['Tümü', 'Risale-i Nur & İslam', 'Felsefe & Sosyoloji', 'Psikoloji & Oyun Teorisi'];
@@ -2557,6 +2675,92 @@
     }
   }
 
+  const MASK_CASES = [
+    {
+      id: 'adalet',
+      label: '“Ben sadece adaleti savunuyorum”',
+      maskName: 'Sahte Adalet Maskesi',
+      hiddenMechanism: 'Kişisel kıskançlığı veya yetersizlik hissini evrensel bir “hak ve liyakat” davası gibi ambalajlamak (Hâris el-Muhâsibî teşhisi).',
+      diagnosis: 'Aynı hatayı veya ayrımcılığı çok sevdiğin bir yakının yaşasaydı da aynı sertlik ve gizli sevinçle mi tepki verirdin? Cevap “hayır” ise bu adalet değil, maskeli hasettir.',
+      antidote: '“Duygumu adalet diye etiketlemeyi bırakıyorum. Kriter varsa somut konuşurum; yoksa kalbimdeki daralmayı dua ile söndürürüm.”'
+    },
+    {
+      id: 'reklam',
+      label: '“O kesin reklam / gösteriş yapıyor”',
+      maskName: 'Niyet Okuma Maskesi',
+      hiddenMechanism: 'Başkasının görünür başarısını veya hizmetini “ihlassızlık / riyakârlık” ile yaftalayarak kendi gözünde değersizleştirmek.',
+      diagnosis: '22. Mektup uyarısı: Kalbin niyetini yalnızca Allah bilir. Niyet okuma, hasedin kardeşliği içten zehirleyen en hızlı silahıdır.',
+      antidote: '“Niyetini bilmem mümkün değil; gördüğüm faydalı çıktıya hüsnüzan eder, ‘Allah ihlasını ve hayrını artırsın’ derim.”'
+    },
+    {
+      id: 'yuzeysel',
+      label: '“Benim tarzım değil, çok yüzeysel”',
+      maskName: 'Ekşi Üzüm (Ressentiment) Maskesi',
+      hiddenMechanism: 'Ulaşamadığı veya üretemediği başarıyı entelektüel/estetik bir küçümsemeyle aşağı çekerek egoyu korumak (Nietzsche: Ressentiment).',
+      diagnosis: 'Salieri Sendromu: Başkasının başarısını küçültmek senin gerçek derinliğini artırmaz; sadece öğrenme kapını kapatır.',
+      antidote: '“Beğenmediğim yanları olsa bile burada işe yarayan ne var? Küçümsemek yerine bir ders çıkarıp kendi işimi büyüteyim.”'
+    },
+    {
+      id: 'kusur',
+      label: '“İyi hoş da şurası eksik...”',
+      maskName: 'Sürekli Kusur Avcılığı Maskesi',
+      hiddenMechanism: 'Büyük bir emeği takdir etmek yerine mikro bir kusura odaklanıp bütün başarıyı o kusurun gölgesinde boğmak.',
+      diagnosis: '“Güneşi balçıkla sıvamak” yerine, önce emeğin bütününü takdir edip ardından yapıcı öneri sunmak gerekir.',
+      antidote: '“Önce emeği açıkça takdir ediyorum; bulduğum eksiği ise yıkıcı bir iğneleme değil, destekleyici bir katkı olarak sunuyorum.”'
+    },
+    {
+      id: 'esitlik',
+      label: '“Herkes aynı kalsın, kimse sivrilmesin”',
+      maskName: 'Sahte Eşitlik (Levelling) Maskesi',
+      hiddenMechanism: 'Öne çıkan kişiyi grubun huzurunu bozmakla suçlayarak herkesi aynı vasatlığa budamak (Kierkegaard: Levelling / Tall Poppy Syndrome).',
+      diagnosis: 'Bir çiçeğin yükselmesi bahçenin ışığını çalmaz; aksine diğerlerine de büyüme ilhamı verir.',
+      antidote: '“Arkadaşımın yükselmesi benim boyumu kısaltmaz; bu başarıyı ekibimizin ortak çıtası olarak görüyorum.”'
+    },
+    {
+      id: 'sessizlik',
+      label: '“Nazar değmesin diye tebrik etmiyorum”',
+      maskName: 'Takdir Cimriliği Maskesi',
+      hiddenMechanism: 'İçteki soğukluk yüzünden tebrik edemeyip bunu “tevazu veya nazar hassasiyeti” bahanesiyle örtmek.',
+      diagnosis: 'İmam Gazâlî: Haset damarını kurutmanın en keskin amelî ilacı, nefsin istemediği hâlde o kişiyi açıkça tebrik edip övmektir.',
+      antidote: '“Sessiz kalarak nefsimi büyütmeyeceğim; şimdi samimi bir tebrik ve hayır dua cümlesi yazıyorum.”'
+    }
+  ];
+
+  function initMaskDecoder() {
+    const pillsEl = document.getElementById('mask-pills');
+    const nameEl = document.getElementById('mask-name');
+    const hiddenEl = document.getElementById('mask-hidden');
+    const diagEl = document.getElementById('mask-diagnosis');
+    const antiEl = document.getElementById('mask-antidote');
+    if (!pillsEl || !nameEl) return;
+
+    let activeId = MASK_CASES[0].id;
+
+    const render = () => {
+      const item = MASK_CASES.find((m) => m.id === activeId) || MASK_CASES[0];
+      pillsEl.innerHTML = '';
+      MASK_CASES.forEach((m) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = m.id === activeId;
+        btn.className = `filter-pill${active ? ' is-active' : ''}`;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.textContent = m.label;
+        btn.addEventListener('click', () => {
+          activeId = m.id;
+          render();
+        });
+        pillsEl.appendChild(btn);
+      });
+      nameEl.textContent = item.maskName;
+      hiddenEl.textContent = item.hiddenMechanism;
+      diagEl.textContent = item.diagnosis;
+      antiEl.textContent = item.antidote;
+    };
+
+    render();
+  }
+
   /* ========================================================================
      17. BOOTSTRAP
      ======================================================================== */
@@ -2564,6 +2768,7 @@
     loadPersistedState();
     initHeroAndNav();
     initSimulator();
+    initMaskDecoder();
     initGameTheoryLab();
     initEmergencyTimer();
     initQuiz();
